@@ -3,6 +3,7 @@ package com.example.donanim_ussu.service;
 import com.example.donanim_ussu.controller.DosyaController;
 import com.example.donanim_ussu.entity.Rapor;
 import com.example.donanim_ussu.entity.Yorum;
+import com.example.donanim_ussu.entity.Rol;
 import com.example.donanim_ussu.guvenlik.YetkiKontrol;
 import com.example.donanim_ussu.repository.RaporRepository;
 import com.example.donanim_ussu.repository.YorumRepository;
@@ -70,6 +71,8 @@ public class YorumService {
     }
 
     private Yorum denetle(Yorum yorum) {
+        // Adminlerin yazdıkları dil filtresinden geçmez
+        if (yorum.getKullanici().getRol() == Rol.ADMIN) return yorum;
         String kelime = dilFiltresi.yasakliKelime(yorum.getIcerik());
         if (kelime != null) {
             yorum.setGizli(true);

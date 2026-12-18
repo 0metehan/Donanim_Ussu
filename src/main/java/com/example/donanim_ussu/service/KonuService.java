@@ -3,6 +3,7 @@ package com.example.donanim_ussu.service;
 import com.example.donanim_ussu.controller.DosyaController;
 import com.example.donanim_ussu.entity.Konu;
 import com.example.donanim_ussu.entity.Rapor;
+import com.example.donanim_ussu.entity.Rol;
 import com.example.donanim_ussu.guvenlik.YetkiKontrol;
 import com.example.donanim_ussu.repository.KonuRepository;
 import com.example.donanim_ussu.repository.RaporRepository;
@@ -70,6 +71,8 @@ public class KonuService {
     }
 
     private Konu denetle(Konu konu) {
+        // Adminlerin yazdıkları dil filtresinden geçmez
+        if (konu.getKullanici().getRol() == Rol.ADMIN) return konu;
         // Önce başlığa, sonra içeriğe bakılır; raporda kelimenin nerede yakalandığı yazılır
         String yer = "başlıkta";
         String kelime = dilFiltresi.yasakliKelime(konu.getBaslik());

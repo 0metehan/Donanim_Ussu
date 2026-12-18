@@ -84,8 +84,14 @@ export interface DestekTalebi {
   kullanici: Kullanici;
   ilgilenen: Kullanici | null;
   durum: DestekDurumu;
-  cevap: string | null;
   olusturmaTarihi: string;
+}
+
+export interface DestekMesaji {
+  id: number;
+  gonderen: Kullanici;
+  metin: string;
+  tarih: string;
 }
 
 export const DESTEK_DURUMLARI: Record<string, string> = {

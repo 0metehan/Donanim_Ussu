@@ -54,9 +54,6 @@ public class DestekTalebi {
     @Column(name = "durum", nullable = false, length = 20)
     private Durum durum = Durum.ACIK;
 
-    @Column(name = "cevap", columnDefinition = "TEXT")
-    private String cevap;
-
     @Column(name = "olusturma_tarihi", nullable = false, updatable = false)
     private LocalDateTime olusturmaTarihi;
 

@@ -1,18 +1,17 @@
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { Button } from 'primeng/button';
 import { Card } from 'primeng/card';
 import { Dialog } from 'primeng/dialog';
 import { TableModule } from 'primeng/table';
 import { Tag } from 'primeng/tag';
-import { Textarea } from 'primeng/textarea';
 import { DESTEK_DURUMLARI, DestekTalebi } from '../../models/modeller';
 import { Forum } from '../../services/forum';
 import { Kimlik } from '../../services/kimlik';
+import { DestekSohbet } from '../../layout/destek-sohbet/destek-sohbet';
 
 @Component({
-  imports: [DatePipe, FormsModule, Button, Card, Dialog, TableModule, Tag, Textarea],
+  imports: [DatePipe, Button, Card, DestekSohbet, Dialog, TableModule, Tag],
   selector: 'app-destek-talepleri',
   templateUrl: './destek-talepleri.html',
 })
@@ -23,9 +22,8 @@ export class DestekTalepleri {
   protected readonly durumlar = DESTEK_DURUMLARI;
   protected readonly talepler = signal<DestekTalebi[]>([]);
 
-  // Cevap penceresinde açık olan talep
+  // Sohbet penceresinde açık olan talep
   protected readonly secilen = signal<DestekTalebi | null>(null);
-  protected cevap = '';
 
   constructor() {
     this.getir();
@@ -39,15 +37,9 @@ export class DestekTalepleri {
     this.forum.destekUstlen(t.id).subscribe(() => this.getir());
   }
 
-  protected cevapla(t: DestekTalebi): void {
-    this.cevap = '';
-    this.secilen.set(t);
-  }
-
-  protected kapat(): void {
-    this.forum.destekKapat(this.secilen()!.id, this.cevap).subscribe(() => {
-      this.secilen.set(null);
-      this.getir();
-    });
+  // Sohbet kapatılınca pencere kapanır ve liste yenilenir
+  protected kapatildi(): void {
+    this.secilen.set(null);
+    this.getir();
   }
 }

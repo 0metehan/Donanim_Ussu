@@ -2,6 +2,7 @@ package com.example.donanim_ussu.service;
 
 import com.example.donanim_ussu.entity.Kullanici;
 import com.example.donanim_ussu.guvenlik.JwtUtil;
+import com.example.donanim_ussu.entity.Rol;
 import com.example.donanim_ussu.guvenlik.YetkiKontrol;
 import com.example.donanim_ussu.repository.KullaniciRepository;
 import org.springframework.http.HttpStatus;
@@ -69,10 +70,11 @@ public class KullaniciService {
         if (biyografi != null && biyografi.length() > 1000) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Biyografi en fazla 1000 karakter olabilir");
         }
-        if (dilFiltresi.yasakliKelime(biyografi) != null) {
+        Kullanici ben = yetkiKontrol.girisYapan();
+        // Adminlerin yazdıkları dil filtresinden geçmez
+        if (ben.getRol() != Rol.ADMIN && dilFiltresi.yasakliKelime(biyografi) != null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Biyografide uygunsuz kelime var");
         }
-        Kullanici ben = yetkiKontrol.girisYapan();
         ben.setBiyografi(biyografi);
         return repository.save(ben);
     }

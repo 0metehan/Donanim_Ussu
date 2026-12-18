@@ -1,7 +1,7 @@
 import { Service, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Degerlendirme, DestekTalebi, Kategori, Konu, Kullanici, Rapor, Yorum } from '../models/modeller';
+import { Degerlendirme, DestekMesaji, DestekTalebi, Kategori, Konu, Kullanici, Rapor, Yorum } from '../models/modeller';
 
 @Service()
 export class Forum {
@@ -154,7 +154,15 @@ export class Forum {
     return this.http.post<void>(`/api/Destek/${id}/ustlen`, {});
   }
 
-  destekKapat(id: number, cevap: string): Observable<void> {
-    return this.http.post<void>(`/api/Destek/${id}/kapat`, { cevap });
+  destekMesajlari(id: number): Observable<DestekMesaji[]> {
+    return this.http.get<DestekMesaji[]>(`/api/Destek/${id}/mesajlar`);
+  }
+
+  destekMesajGonder(id: number, metin: string): Observable<void> {
+    return this.http.post<void>(`/api/Destek/${id}/mesaj`, { metin });
+  }
+
+  destekKapat(id: number): Observable<void> {
+    return this.http.post<void>(`/api/Destek/${id}/kapat`, {});
   }
 }

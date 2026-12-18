@@ -18,13 +18,22 @@
   @for (t of taleplerim(); track t.id) {
     <p-tag [value]="durumlar[t.durum]" />
     <strong> {{ t.baslik }}</strong>
+    <p-button label="Sohbet" icon="pi pi-comments" size="small" [text]="true" (onClick)="secilen.set(t)" />
     <div><small>{{ t.olusturmaTarihi | date: 'dd.MM.yyyy HH:mm' }}</small></div>
-    <p>{{ t.mesaj }}</p>
-    @if (t.cevap) {
-      <p-message severity="success">{{ t.cevap }}</p-message>
-    }
     <p-divider />
   } @empty {
     <small>Henüz destek talebin yok.</small>
+  }
+</p-dialog>
+
+<p-dialog
+  [header]="secilen()?.baslik ?? ''"
+  [visible]="secilen() !== null"
+  (visibleChange)="$event || secilen.set(null)"
+  [modal]="true"
+  [style]="{ width: '40rem' }"
+>
+  @if (secilen(); as t) {
+    <app-destek-sohbet [talep]="t" />
   }
 </p-dialog>

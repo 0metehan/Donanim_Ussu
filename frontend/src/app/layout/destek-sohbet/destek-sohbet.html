@@ -1,0 +1,23 @@
+<div class="sohbet">
+  @for (m of balonlar(); track m.id) {
+    <div class="balon" [class.benim]="m.gonderen.id === benId()">
+      <div><small><strong>{{ m.gonderen.kullaniciAdi }}</strong></small></div>
+      {{ m.metin }}
+      <div><small>{{ m.tarih | date: 'dd.MM HH:mm' }}</small></div>
+    </div>
+  }
+</div>
+
+@if (yazabilir()) {
+  <div class="yazma">
+    <input pInputText name="metin" placeholder="Mesaj yaz..." [(ngModel)]="metin" (keydown.enter)="gonder()" [fluid]="true" />
+    <p-button icon="pi pi-send" label="Gönder" severity="success" (onClick)="gonder()" />
+    @if (kapatabilir()) {
+      <p-button icon="pi pi-lock" label="Kapat" severity="danger" [outlined]="true" (onClick)="kapat()" />
+    }
+  </div>
+} @else {
+  <p><small>Bu sohbete mesaj yazamazsın{{ talep().durum === 'KAPALI' ? ', talep kapatıldı' : '' }}.</small></p>
+}
+
+<p-button icon="pi pi-refresh" label="Yenile" size="small" [text]="true" severity="secondary" (onClick)="getir(talep().id)" />

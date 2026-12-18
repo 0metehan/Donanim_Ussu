@@ -19,9 +19,6 @@
           <td class="uzun-metin">
             <strong>{{ t.baslik }}</strong>
             <div>{{ t.mesaj }}</div>
-            @if (t.cevap) {
-              <div><small>Cevap: {{ t.cevap }}</small></div>
-            }
           </td>
           <td><p-tag [value]="durumlar[t.durum]" /></td>
           <td>{{ t.ilgilenen?.kullaniciAdi }}</td>
@@ -29,9 +26,7 @@
             @if (t.durum === 'ACIK') {
               <p-button label="Üstlen" size="small" (onClick)="ustlen(t)" />
             }
-            @if (t.durum === 'ILGILENILIYOR' && t.ilgilenen?.id === kimlik.kullanici()?.id) {
-              <p-button label="Cevapla" size="small" severity="success" (onClick)="cevapla(t)" />
-            }
+            <p-button label="Sohbet" icon="pi pi-comments" size="small" [text]="true" (onClick)="secilen.set(t)" />
           </td>
         </tr>
       </ng-template>
@@ -40,12 +35,13 @@
 </main>
 
 <p-dialog
-  header="Cevapla"
+  [header]="secilen()?.baslik ?? ''"
   [visible]="secilen() !== null"
   (visibleChange)="$event || secilen.set(null)"
   [modal]="true"
-  [style]="{ width: '36rem' }"
+  [style]="{ width: '40rem' }"
 >
-  <textarea pTextarea name="cevap" rows="6" [(ngModel)]="cevap" [fluid]="true"></textarea>
-  <p-button label="Gönder ve kapat" icon="pi pi-send" severity="success" (onClick)="kapat()" />
+  @if (secilen(); as t) {
+    <app-destek-sohbet [talep]="t" (kapatildi)="kapatildi()" />
+  }
 </p-dialog>

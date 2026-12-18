@@ -6,14 +6,14 @@ import { Button } from 'primeng/button';
 import { Dialog } from 'primeng/dialog';
 import { Divider } from 'primeng/divider';
 import { InputText } from 'primeng/inputtext';
-import { Message } from 'primeng/message';
 import { Tag } from 'primeng/tag';
 import { Textarea } from 'primeng/textarea';
 import { DESTEK_DURUMLARI, DestekTalebi } from '../../models/modeller';
 import { Forum } from '../../services/forum';
+import { DestekSohbet } from '../destek-sohbet/destek-sohbet';
 
 @Component({
-  imports: [DatePipe, FormsModule, Button, Dialog, Divider, InputText, Message, Tag, Textarea],
+  imports: [DatePipe, FormsModule, Button, DestekSohbet, Dialog, Divider, InputText, Tag, Textarea],
   selector: 'app-destek-penceresi',
   templateUrl: './destek-penceresi.html',
 })
@@ -25,6 +25,8 @@ export class DestekPenceresi {
 
   protected readonly durumlar = DESTEK_DURUMLARI;
   protected readonly taleplerim = signal<DestekTalebi[]>([]);
+  // Sohbet penceresinde açık olan talep
+  protected readonly secilen = signal<DestekTalebi | null>(null);
   protected baslik = '';
   protected mesaj = '';
 
