@@ -4,12 +4,13 @@ import { RouterLink } from '@angular/router';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { Button } from 'primeng/button';
 import { Card } from 'primeng/card';
+import { Dialog } from 'primeng/dialog';
 import { TableModule } from 'primeng/table';
 import { Rapor } from '../../models/modeller';
 import { Forum } from '../../services/forum';
 
 @Component({
-  imports: [DatePipe, RouterLink, Button, Card, TableModule],
+  imports: [DatePipe, RouterLink, Button, Card, Dialog, TableModule],
   selector: 'app-raporlar',
   templateUrl: './raporlar.html',
 })
@@ -19,12 +20,16 @@ export class Raporlar {
   private readonly bildirim = inject(MessageService);
 
   protected readonly raporlar = signal<Rapor[]>([]);
+  // Detay penceresinde açık olan rapor
+  protected readonly secili = signal<Rapor | null>(null);
 
   constructor() {
     this.getir();
   }
 
+  // Liste yenilenirken açık pencere de kapanır
   private getir(): void {
+    this.secili.set(null);
     this.forum.raporlar().subscribe((liste) => this.raporlar.set(liste));
   }
 

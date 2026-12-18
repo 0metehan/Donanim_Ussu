@@ -15,15 +15,20 @@ public class DestekService {
 
     private final DestekTalebiRepository repository;
     private final YetkiKontrol yetkiKontrol;
+    private final DilFiltresi dilFiltresi;
 
-    public DestekService(DestekTalebiRepository repository, YetkiKontrol yetkiKontrol) {
+    public DestekService(DestekTalebiRepository repository, YetkiKontrol yetkiKontrol, DilFiltresi dilFiltresi) {
         this.repository = repository;
         this.yetkiKontrol = yetkiKontrol;
+        this.dilFiltresi = dilFiltresi;
     }
 
     public DestekTalebi ac(String baslik, String mesaj) {
         if (baslik == null || baslik.isBlank() || mesaj == null || mesaj.isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Baslik ve mesaj gerekli");
+        }
+        if (dilFiltresi.yasakliKelime(baslik) != null || dilFiltresi.yasakliKelime(mesaj) != null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Talepte uygunsuz kelime var");
         }
         DestekTalebi talep = new DestekTalebi();
         talep.setBaslik(baslik);

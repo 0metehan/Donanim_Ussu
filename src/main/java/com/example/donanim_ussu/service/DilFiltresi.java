@@ -23,10 +23,12 @@ public class DilFiltresi {
                 .collect(Collectors.toSet());
     }
 
-    // Metindeki kelimelerden biri yasaklı bir kelimeyle başlıyorsa o yasaklı kelimeyi döndürür; yoksa null
+    // Metindeki kelimelerden biri yasaklı bir kelimeyle başlıyorsa o yasaklı kelimeyi döndürür; yoksa null.
+    // Linkler (http://, https://, www.) kontrol dışıdır.
     public String yasakliKelime(String metin) {
         if (metin == null) return null;
-        for (String kelime : metin.toLowerCase(TR).split("[^\\p{L}]+")) {
+        String linksiz = metin.replaceAll("(?i)(https?://|www\\.)\\S*", " ");
+        for (String kelime : linksiz.toLowerCase(TR).split("[^\\p{L}]+")) {
             for (String y : yasakli) {
                 if (kelime.startsWith(y)) return y;
             }

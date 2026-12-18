@@ -1,6 +1,7 @@
 import { Component, effect, inject, model, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { MessageService } from 'primeng/api';
 import { Button } from 'primeng/button';
 import { Dialog } from 'primeng/dialog';
 import { Divider } from 'primeng/divider';
@@ -18,6 +19,7 @@ import { Forum } from '../../services/forum';
 })
 export class DestekPenceresi {
   private readonly forum = inject(Forum);
+  private readonly bildirim = inject(MessageService);
 
   readonly acik = model(false);
 
@@ -34,10 +36,18 @@ export class DestekPenceresi {
   }
 
   protected gonder(): void {
-    this.forum.destekAc(this.baslik, this.mesaj).subscribe((talep) => {
-      this.baslik = '';
-      this.mesaj = '';
-      this.taleplerim.update((l) => [talep, ...l]);
+    this.forum.destekAc(this.baslik, this.mesaj).subscribe({
+      next: (talep) => {
+        this.baslik = '';
+        this.mesaj = '';
+        this.taleplerim.update((l) => [talep, ...l]);
+      },
+      error: () =>
+        this.bildirim.add({
+          severity: 'error',
+          summary: 'Talep gönderilemedi.',
+          detail: 'Konu ve mesajı doldurduğundan, uygunsuz kelime olmadığından emin ol.',
+        }),
     });
   }
 }

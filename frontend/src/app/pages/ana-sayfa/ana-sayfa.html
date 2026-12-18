@@ -3,6 +3,16 @@
     <p-tabs [value]="0">
       <p-tablist>
         <p-tab [value]="0"><i class="pi pi-comments"></i> {{ sekmeBasligi() }}</p-tab>
+        <!-- Sekme başlığının hemen yanında Yeni Konu Aç butonu -->
+        <span style="align-self: center; margin-left: 0.5rem">
+          <p-button
+            label="Yeni Konu Aç"
+            icon="pi pi-plus"
+            severity="success"
+            size="small"
+            (onClick)="yeniKonuAc()"
+          />
+        </span>
       </p-tablist>
     </p-tabs>
 
@@ -46,17 +56,7 @@
 
   <aside>
     <p-card>
-      <ng-template #title><i class="pi pi-file"></i> En Son İçerikler</ng-template>
-
-      <ng-template #subtitle>
-        <p-button
-          label="Yeni Konu Aç"
-          icon="pi pi-plus"
-          severity="success"
-          size="small"
-          (onClick)="yeniKonuAc()"
-        />
-      </ng-template>
+      <ng-template #title>En Son İçerikler</ng-template>
 
       @for (konu of sonKonular(); track konu.id; let ilk = $first) {
         @if (!ilk) {

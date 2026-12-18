@@ -34,9 +34,7 @@
           </td>
           <td class="uzun-metin">{{ r.sebep }}</td>
           <td>
-            <p-button label="Uyar" severity="warn" size="small" [text]="true" (onClick)="uyar(r)" />
-            <p-button label="İçeriği sil" severity="danger" size="small" [text]="true" (onClick)="icerigiSil(r)" />
-            <p-button label="Raporu kapat" severity="secondary" size="small" [text]="true" (onClick)="kapat(r)" />
+            <p-button label="İncele" icon="pi pi-search" size="small" [text]="true" (onClick)="secili.set(r)" />
           </td>
         </tr>
       </ng-template>
@@ -48,4 +46,42 @@
       </ng-template>
     </p-table>
   </p-card>
+
+  <!-- Rapor detayı: içeriğin tamamı ve işlem butonları -->
+  <p-dialog
+    header="Rapor detayı"
+    [visible]="secili() !== null"
+    (visibleChange)="!$event && secili.set(null)"
+    [modal]="true"
+    [style]="{ width: '46rem' }"
+  >
+    @if (secili(); as r) {
+      <div class="flex flex-column gap-3">
+        <div><b>Tarih:</b> {{ r.olusturmaTarihi | date: 'dd.MM.yyyy HH:mm' }}</div>
+        <div><b>Raporlayan:</b> {{ r.kullanici.kullaniciAdi }}</div>
+        <div>
+          <b>Yazan:</b> {{ sahip(r).kullaniciAdi }}
+          <small>(Uyarı: {{ sahip(r).uyariSayisi ?? 0 }}/3)</small>
+        </div>
+        <div><b>Sebep:</b> {{ r.sebep }}</div>
+        <div>
+          <b>Konu: </b>
+          <a [routerLink]="['/konu', r.yorum ? r.yorum.konu.id : r.konu?.id]" (click)="secili.set(null)">
+            {{ r.yorum ? r.yorum.konu.baslik : r.konu?.baslik }}
+          </a>
+        </div>
+        <div>
+          <b>{{ r.yorum ? 'Yorum' : 'İçerik' }}:</b>
+          <div style="white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 0.25rem">{{ r.yorum ? r.yorum.icerik : r.konu?.icerik }}</div>
+        </div>
+      </div>
+    }
+    <ng-template #footer>
+      @if (secili(); as r) {
+        <p-button label="Uyar" severity="warn" [text]="true" (onClick)="uyar(r)" />
+        <p-button label="İçeriği sil" severity="danger" [text]="true" (onClick)="icerigiSil(r)" />
+        <p-button label="Raporu kapat" severity="secondary" [text]="true" (onClick)="kapat(r)" />
+      }
+    </ng-template>
+  </p-dialog>
 </main>
