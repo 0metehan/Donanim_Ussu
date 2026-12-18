@@ -30,6 +30,8 @@ public class Kullanici {
     @Column(name = "kullanici_adi", nullable = false, unique = true, length = 50)
     private String kullaniciAdi;
 
+    // E-posta sadece kayıtta alınır, hiçbir cevapta dışarı verilmez
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(name = "eposta", nullable = false, unique = true, length = 100)
     private String eposta;
 

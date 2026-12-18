@@ -15,6 +15,9 @@ import { Tag } from 'primeng/tag';
 import { Textarea } from 'primeng/textarea';
 import { Degerlendirme, Konu, Kullanici, Yorum, avatarAdresi } from '../../models/modeller';
 import { Forum } from '../../services/forum';
+import { EkListesi } from '../../layout/ek-listesi/ek-listesi';
+import { EkSecici } from '../../layout/ek-secici/ek-secici';
+import { LinkMetin } from '../../layout/link-metin/link-metin';
 import { Kimlik, ROL_ADLARI } from '../../services/kimlik';
 
 type Hedef = { konuId?: number; yorumId?: number };
@@ -31,7 +34,10 @@ type Hedef = { konuId?: number; yorumId?: number };
     Card,
     Dialog,
     Divider,
+    EkListesi,
+    EkSecici,
     InputText,
+    LinkMetin,
     Rating,
     Tag,
     Textarea,
@@ -59,10 +65,13 @@ export class KonuSayfasi {
   protected readonly konuDuzenleniyor = signal(false);
   protected baslik = '';
   protected icerik = '';
+  protected konuEkleri: string[] = [];
 
   protected yeniYorum = '';
+  protected yeniYorumEkleri: string[] = [];
   protected readonly duzenlenenYorumId = signal<number | null>(null);
   protected duzenlenenMetin = '';
+  protected duzenlenenEkler: string[] = [];
 
   protected readonly raporHedefi = signal<Hedef | null>(null);
   protected raporSebebi = '';
@@ -114,12 +123,13 @@ export class KonuSayfasi {
   protected konuyuDuzenle(k: Konu): void {
     this.baslik = k.baslik;
     this.icerik = k.icerik;
+    this.konuEkleri = [...(k.ekler ?? [])];
     this.konuDuzenleniyor.set(true);
   }
 
   protected konuyuKaydet(k: Konu): void {
-    this.forum.konuGuncelle(k, this.baslik, this.icerik).subscribe(() => {
-      this.konu.set({ ...k, baslik: this.baslik, icerik: this.icerik });
+    this.forum.konuGuncelle(k, this.baslik, this.icerik, this.konuEkleri).subscribe(() => {
+      this.konu.set({ ...k, baslik: this.baslik, icerik: this.icerik, ekler: this.konuEkleri });
       this.konuDuzenleniyor.set(false);
     });
   }
@@ -135,8 +145,9 @@ export class KonuSayfasi {
   }
 
   protected yorumEkle(k: Konu): void {
-    this.forum.yorumEkle(k.id, this.yeniYorum).subscribe((y) => {
+    this.forum.yorumEkle(k.id, this.yeniYorum, this.yeniYorumEkleri).subscribe((y) => {
       this.yeniYorum = '';
+      this.yeniYorumEkleri = [];
       this.yorumlariGetir(k.id);
       if (y.gizli) this.bildirim.add({ severity: 'warn', summary: 'Yorumun incelemeye alındı.' });
     });
@@ -144,12 +155,14 @@ export class KonuSayfasi {
 
   protected yorumuDuzenle(y: Yorum): void {
     this.duzenlenenMetin = y.icerik;
+    this.duzenlenenEkler = [...(y.ekler ?? [])];
     this.duzenlenenYorumId.set(y.id);
   }
 
   protected yorumuKaydet(y: Yorum): void {
-    this.forum.yorumGuncelle(y.id, this.duzenlenenMetin).subscribe(() => {
+    this.forum.yorumGuncelle(y.id, this.duzenlenenMetin, this.duzenlenenEkler).subscribe(() => {
       y.icerik = this.duzenlenenMetin;
+      y.ekler = this.duzenlenenEkler;
       this.duzenlenenYorumId.set(null);
     });
   }

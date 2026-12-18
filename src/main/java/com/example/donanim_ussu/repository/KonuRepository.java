@@ -10,16 +10,16 @@ import java.util.Optional;
 public interface KonuRepository extends JpaRepository<Konu, Long> {
 
     @Override
-    @EntityGraph(attributePaths = {"kullanici", "kategori"})
+    @EntityGraph(type = EntityGraph.EntityGraphType.LOAD, attributePaths = {"kullanici", "kategori"})
     List<Konu> findAll();
 
     @Override
-    @EntityGraph(attributePaths = {"kullanici", "kategori"})
+    @EntityGraph(type = EntityGraph.EntityGraphType.LOAD, attributePaths = {"kullanici", "kategori"})
     Optional<Konu> findById(Long id);
 
-    @EntityGraph(attributePaths = {"kullanici", "kategori"})
+    @EntityGraph(type = EntityGraph.EntityGraphType.LOAD, attributePaths = {"kullanici", "kategori"})
     List<Konu> findByKategoriIdOrderByOlusturmaTarihiDesc(Long kategoriId);
 
-    @EntityGraph(attributePaths = {"kullanici", "kategori"})
+    @EntityGraph(type = EntityGraph.EntityGraphType.LOAD, attributePaths = {"kullanici", "kategori"})
     List<Konu> findByBaslikContainingOrderByOlusturmaTarihiDesc(String baslik);
 }

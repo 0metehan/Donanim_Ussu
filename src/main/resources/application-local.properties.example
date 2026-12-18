@@ -4,3 +4,6 @@
 spring.datasource.url=jdbc:mysql://localhost:3306/donanim_ussu?createDatabaseIfNotExist=true&serverTimezone=Europe/Istanbul
 spring.datasource.username=root
 spring.datasource.password=root
+
+# Token imzalama anahtari: herkes kendine ozel, uzun ve rastgele bir deger yazmali (en az 32 karakter)
+jwt.anahtar=buraya-en-az-32-karakterlik-rastgele-bir-anahtar-yaz

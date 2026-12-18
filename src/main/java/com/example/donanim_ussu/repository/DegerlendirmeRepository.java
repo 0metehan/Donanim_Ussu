@@ -11,7 +11,7 @@ import java.util.Optional;
 public interface DegerlendirmeRepository extends JpaRepository<Degerlendirme, Long> {
 
     @Override
-    @EntityGraph(attributePaths = {"kullanici", "konu", "konu.kullanici", "konu.kategori",
+    @EntityGraph(type = EntityGraph.EntityGraphType.LOAD, attributePaths = {"kullanici", "konu", "konu.kullanici", "konu.kategori",
             "yorum", "yorum.kullanici", "yorum.konu", "yorum.konu.kullanici", "yorum.konu.kategori"})
     List<Degerlendirme> findAll();
 
@@ -19,13 +19,13 @@ public interface DegerlendirmeRepository extends JpaRepository<Degerlendirme, Lo
 
     Optional<Degerlendirme> findByKullaniciIdAndYorumId(Long kullaniciId, Long yorumId);
 
-    @EntityGraph(attributePaths = {"kullanici", "konu", "konu.kullanici", "konu.kategori",
+    @EntityGraph(type = EntityGraph.EntityGraphType.LOAD, attributePaths = {"kullanici", "konu", "konu.kullanici", "konu.kategori",
             "yorum", "yorum.kullanici", "yorum.konu", "yorum.konu.kullanici", "yorum.konu.kategori"})
     @Query("select d from Degerlendirme d left join d.konu k left join d.yorum y "
             + "where k.id = :konuId or y.konu.id = :konuId")
     List<Degerlendirme> konununTumPuanlari(Long konuId);
 
-    @EntityGraph(attributePaths = {"kullanici", "konu", "konu.kullanici", "konu.kategori",
+    @EntityGraph(type = EntityGraph.EntityGraphType.LOAD, attributePaths = {"kullanici", "konu", "konu.kullanici", "konu.kategori",
             "yorum", "yorum.kullanici", "yorum.konu", "yorum.konu.kullanici", "yorum.konu.kategori"})
     @Query("select d from Degerlendirme d left join d.konu k left join d.yorum y "
             + "where k.kullanici.id = :kullaniciId or y.kullanici.id = :kullaniciId")

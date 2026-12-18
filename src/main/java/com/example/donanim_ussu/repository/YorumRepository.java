@@ -10,16 +10,16 @@ import java.util.Optional;
 public interface YorumRepository extends JpaRepository<Yorum, Long> {
 
     @Override
-    @EntityGraph(attributePaths = {"kullanici", "konu", "konu.kullanici", "konu.kategori"})
+    @EntityGraph(type = EntityGraph.EntityGraphType.LOAD, attributePaths = {"kullanici", "konu", "konu.kullanici", "konu.kategori"})
     List<Yorum> findAll();
 
     @Override
-    @EntityGraph(attributePaths = {"kullanici", "konu", "konu.kullanici", "konu.kategori"})
+    @EntityGraph(type = EntityGraph.EntityGraphType.LOAD, attributePaths = {"kullanici", "konu", "konu.kullanici", "konu.kategori"})
     Optional<Yorum> findById(Long id);
 
-    @EntityGraph(attributePaths = {"kullanici", "konu", "konu.kullanici", "konu.kategori"})
+    @EntityGraph(type = EntityGraph.EntityGraphType.LOAD, attributePaths = {"kullanici", "konu", "konu.kullanici", "konu.kategori"})
     List<Yorum> findByKonuIdOrderByOlusturmaTarihiAsc(Long konuId);
 
-    @EntityGraph(attributePaths = {"kullanici", "konu", "konu.kullanici", "konu.kategori"})
+    @EntityGraph(type = EntityGraph.EntityGraphType.LOAD, attributePaths = {"kullanici", "konu", "konu.kullanici", "konu.kategori"})
     List<Yorum> findByKullaniciIdOrderByOlusturmaTarihiDesc(Long kullaniciId);
 }

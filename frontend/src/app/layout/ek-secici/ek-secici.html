@@ -1,0 +1,18 @@
+<input #dosyaSecici type="file" accept="image/*,video/*" hidden (change)="dosyaYukle(dosyaSecici)" />
+
+<p-button
+  icon="pi pi-image"
+  label="Fotoğraf / Video ekle"
+  severity="secondary"
+  [outlined]="true"
+  [loading]="yukleniyor()"
+  (onClick)="dosyaSecici.click()"
+/>
+
+@if (ekler().length) {
+  <div class="ekler">
+    @for (ek of ekler(); track $index) {
+      <p-chip [label]="kisaAd(ek)" [icon]="ikonlar[ekTuru(ek)]" [removable]="true" (onRemove)="kaldir($index)" />
+    }
+  </div>
+}

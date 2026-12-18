@@ -9,12 +9,13 @@ import { Select } from 'primeng/select';
 import { Textarea } from 'primeng/textarea';
 import { Kategori, Konu } from '../../models/modeller';
 import { Forum } from '../../services/forum';
+import { EkSecici } from '../ek-secici/ek-secici';
 import { Kimlik } from '../../services/kimlik';
 
 const EN_FAZLA_BASLIK = 200;
 
 @Component({
-  imports: [FormsModule, Button, Dialog, InputText, Select, Textarea],
+  imports: [FormsModule, Button, Dialog, EkSecici, InputText, Select, Textarea],
   selector: 'app-konu-penceresi',
   templateUrl: './konu-penceresi.html',
 })
@@ -34,6 +35,7 @@ export class KonuPenceresi {
   protected baslik = '';
   protected kategoriId: number | null = null;
   protected icerik = '';
+  protected ekler: string[] = [];
 
   protected readonly gonderiliyor = signal(false);
 
@@ -52,7 +54,7 @@ export class KonuPenceresi {
 
     this.gonderiliyor.set(true);
 
-    this.forum.konuEkle(this.baslik.trim(), this.icerik.trim(), this.kategoriId!).subscribe({
+    this.forum.konuEkle(this.baslik.trim(), this.icerik.trim(), this.kategoriId!, this.ekler).subscribe({
       next: (konu) => {
         this.gonderiliyor.set(false);
         this.acik.set(false);
@@ -82,6 +84,7 @@ export class KonuPenceresi {
     this.baslik = '';
     this.kategoriId = null;
     this.icerik = '';
+    this.ekler = [];
   }
 
   private hataMesaji(err: unknown): string {

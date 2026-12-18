@@ -1,5 +1,6 @@
 package com.example.donanim_ussu.service;
 
+import com.example.donanim_ussu.controller.DosyaController;
 import com.example.donanim_ussu.entity.Konu;
 import com.example.donanim_ussu.entity.Rapor;
 import com.example.donanim_ussu.guvenlik.YetkiKontrol;
@@ -41,12 +42,13 @@ public class KonuService {
     }
 
     public Optional<Konu> getir(Long id) {
-                return repository.findById(id);
+        return repository.findById(id).filter(k -> !k.isGizli() || yetkiKontrol.gorebilir(k.getKullanici()));
     }
 
     public Konu ekle(Konu konu) {
         konu.setId(null);
         konu.setKullanici(yetkiKontrol.girisYapan());
+        DosyaController.ekleriDenetle(konu.getEkler());
         return denetle(repository.save(konu));
     }
 
@@ -56,6 +58,8 @@ public class KonuService {
         konu.setBaslik(yeni.getBaslik());
         konu.setIcerik(yeni.getIcerik());
         konu.setKategori(yeni.getKategori());
+        DosyaController.ekleriDenetle(yeni.getEkler());
+        konu.setEkler(yeni.getEkler());
         denetle(repository.save(konu));
     }
 

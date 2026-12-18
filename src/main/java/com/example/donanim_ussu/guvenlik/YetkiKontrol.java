@@ -38,6 +38,20 @@ public class YetkiKontrol {
         if (!yetkili && !ben.getId().equals(sahip.getId())) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Bu islem icin yetkiniz yok");
         }
+        // Moderatör adminin hesabına ve içeriklerine dokunamaz
+        if (sahip.getRol() == Rol.ADMIN && ben.getRol() != Rol.ADMIN) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Adminin hesabina sadece admin dokunabilir");
+        }
+    }
+
+    // Gizlenmiş içeriği sadece sahibi, moderatör ve admin görebilir; giriş yapılmamışsa false döner
+    public boolean gorebilir(Kullanici sahip) {
+        try {
+            Kullanici ben = girisYapan();
+            return ben.getRol() == Rol.MODERATOR || ben.getRol() == Rol.ADMIN || ben.getId().equals(sahip.getId());
+        } catch (ResponseStatusException e) {
+            return false;
+        }
     }
 
     public void yetkiliMi() {

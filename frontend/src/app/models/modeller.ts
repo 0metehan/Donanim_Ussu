@@ -35,6 +35,7 @@ export interface Yorum {
   olusturmaTarihi: string;
   konu?: Konu;
   gizli?: boolean;
+  ekler?: string[];
 }
 
 export interface Degerlendirme {
@@ -63,6 +64,15 @@ export interface Konu {
   olusturmaTarihi: string;
   guncellemeTarihi?: string;
   gizli?: boolean;
+  ekler?: string[];
+}
+
+// Ek adresinin uzantısına bakıp fotoğraf mı, video mu, yoksa düz link mi olduğunu söyler
+export function ekTuru(adres: string): 'resim' | 'video' | 'link' {
+  const uzanti = adres.split(/[?#]/)[0].split('.').pop()?.toLowerCase() ?? '';
+  if (['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(uzanti)) return 'resim';
+  if (['mp4', 'webm', 'mov'].includes(uzanti)) return 'video';
+  return 'link';
 }
 
 export const RANKLAR = [

@@ -1,0 +1,15 @@
+@for (ek of ekler() ?? []; track $index) {
+  <div>
+    @switch (onizleme(ek)) {
+      @case ('resim') {
+        <p-image [src]="ek" width="320" [preview]="true" />
+      }
+      @case ('video') {
+        <video [src]="ek" width="480" controls></video>
+      }
+      @default {
+        <a [href]="ek" target="_blank" rel="noopener noreferrer"><i class="pi pi-link"></i> {{ ek }}</a>
+      }
+    }
+  </div>
+}

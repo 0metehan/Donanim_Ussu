@@ -1,5 +1,6 @@
 package com.example.donanim_ussu.service;
 
+import com.example.donanim_ussu.controller.DosyaController;
 import com.example.donanim_ussu.entity.Rapor;
 import com.example.donanim_ussu.entity.Yorum;
 import com.example.donanim_ussu.guvenlik.YetkiKontrol;
@@ -37,16 +38,19 @@ public class YorumService {
         } else {
             liste = repository.findAll();
         }
-        return liste.stream().filter(y -> !y.isGizli()).toList();
+        // Gizlenen yorumlar ve gizlenen konuların yorumları listelenmez
+        return liste.stream().filter(y -> !y.isGizli() && !y.getKonu().isGizli()).toList();
     }
 
-    public Optional <Yorum> getir(Long id) {
-        return repository.findById(id);
+    public Optional<Yorum> getir(Long id) {
+        return repository.findById(id)
+                .filter(y -> (!y.isGizli() && !y.getKonu().isGizli()) || yetkiKontrol.gorebilir(y.getKullanici()));
     }
 
     public Yorum ekle(Yorum yorum) {
         yorum.setId(null);
         yorum.setKullanici(yetkiKontrol.girisYapan());
+        DosyaController.ekleriDenetle(yorum.getEkler());
         return denetle(repository.save(yorum));
     }
 
@@ -54,6 +58,8 @@ public class YorumService {
         Yorum yorum = bul(id);
         yetkiKontrol.sahibiVeyaYetkili(yorum.getKullanici());
         yorum.setIcerik(yeni.getIcerik());
+        DosyaController.ekleriDenetle(yeni.getEkler());
+        yorum.setEkler(yeni.getEkler());
         denetle(repository.save(yorum));
     }
 

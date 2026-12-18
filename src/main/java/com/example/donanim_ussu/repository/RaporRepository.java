@@ -8,7 +8,7 @@ import java.util.List;
 
 public interface RaporRepository extends JpaRepository<Rapor, Long> {
 
-    @EntityGraph(attributePaths = {"kullanici", "konu", "konu.kullanici", "konu.kategori",
+    @EntityGraph(type = EntityGraph.EntityGraphType.LOAD, attributePaths = {"kullanici", "konu", "konu.kullanici", "konu.kategori",
             "yorum", "yorum.kullanici", "yorum.konu", "yorum.konu.kullanici", "yorum.konu.kategori"})
     List<Rapor> findAllByOrderByOlusturmaTarihiDesc();
 }

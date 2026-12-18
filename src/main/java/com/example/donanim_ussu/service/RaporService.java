@@ -5,8 +5,10 @@ import com.example.donanim_ussu.entity.Rapor;
 import com.example.donanim_ussu.guvenlik.YetkiKontrol;
 import com.example.donanim_ussu.repository.KullaniciRepository;
 import com.example.donanim_ussu.repository.RaporRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -29,6 +31,14 @@ public class RaporService {
     }
 
     public void ekle(Rapor rapor) {
+        // Rapor ya bir konuya ya da bir yoruma ait olmalı (ikisi birden ya da hiçbiri olmaz)
+        if ((rapor.getKonu() == null) == (rapor.getYorum() == null)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Rapor bir konu ya da yorum icin olmali");
+        }
+        if (rapor.getSebep() == null || rapor.getSebep().isBlank() || rapor.getSebep().length() > 500) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Sebep 1-500 karakter olmali");
+        }
+        rapor.setId(null);
         rapor.setKullanici(yetkiKontrol.girisYapan());
         repository.save(rapor);
     }

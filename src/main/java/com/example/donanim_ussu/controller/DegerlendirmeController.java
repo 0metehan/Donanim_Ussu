@@ -21,7 +21,8 @@ public class DegerlendirmeController {
         this.service = service;
     }
 
-    clic List<Degerlendirme> getir(@RequestParam(required = false) Long konuId,
+    @GetMapping
+    public List<Degerlendirme> getir(@RequestParam(required = false) Long konuId,
                                     @RequestParam(required = false) Long kullaniciId) {
         if (kullaniciId != null) return service.kullaniciIcin(kullaniciId);
         if (konuId != null) return service.konuIcin(konuId);

@@ -18,18 +18,19 @@ export class Forum {
     return this.http.get<Konu[]>('/api/Konu', { params });
   }
 
-  konuEkle(baslik: string, icerik: string, kategoriId: number): Observable<Konu> {
-    return this.http.post<Konu>('/api/Konu', { baslik, icerik, kategori: { id: kategoriId } });
+  konuEkle(baslik: string, icerik: string, kategoriId: number, ekler: string[]): Observable<Konu> {
+    return this.http.post<Konu>('/api/Konu', { baslik, icerik, kategori: { id: kategoriId }, ekler });
   }
 
   konu(id: number): Observable<Konu> {
     return this.http.get<Konu>(`/api/Konu/${id}`);
   }
 
-  konuGuncelle(konu: Konu, baslik: string, icerik: string): Observable<void> {
+  konuGuncelle(konu: Konu, baslik: string, icerik: string, ekler: string[]): Observable<void> {
     return this.http.put<void>(`/api/Konu/${konu.id}`, {
       baslik,
       icerik,
+      ekler,
       kategori: { id: konu.kategori.id },
     });
   }
@@ -42,12 +43,18 @@ export class Forum {
     return this.http.get<Yorum[]>('/api/Yorum', { params: { konuId } });
   }
 
-  yorumEkle(konuId: number, icerik: string): Observable<Yorum> {
-    return this.http.post<Yorum>('/api/Yorum', { icerik, konu: { id: konuId } });
+  yorumEkle(konuId: number, icerik: string, ekler: string[]): Observable<Yorum> {
+    return this.http.post<Yorum>('/api/Yorum', { icerik, ekler, konu: { id: konuId } });
   }
 
-  yorumGuncelle(id: number, icerik: string): Observable<void> {
-    return this.http.put<void>(`/api/Yorum/${id}`, { icerik });
+  yorumGuncelle(id: number, icerik: string, ekler: string[]): Observable<void> {
+    return this.http.put<void>(`/api/Yorum/${id}`, { icerik, ekler });
+  }
+
+  dosyaYukle(dosya: File): Observable<{ adres: string }> {
+    const form = new FormData();
+    form.append('dosya', dosya);
+    return this.http.post<{ adres: string }>('/api/Dosya', form);
   }
 
   yorumSil(id: number): Observable<void> {

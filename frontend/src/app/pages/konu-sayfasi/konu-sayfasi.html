@@ -32,6 +32,7 @@
 
             @if (konuDuzenleniyor()) {
               <textarea pTextarea name="icerik" rows="6" [(ngModel)]="icerik" [fluid]="true"></textarea>
+              <app-ek-secici [(ekler)]="konuEkleri" />
               <p-button label="Kaydet" icon="pi pi-check" size="small" (onClick)="konuyuKaydet(k)" />
               <p-button
                 label="Vazgeç"
@@ -41,7 +42,8 @@
                 (onClick)="konuDuzenleniyor.set(false)"
               />
             } @else {
-              <p class="metin">{{ k.icerik }}</p>
+              <p class="metin"><app-link-metin [metin]="k.icerik" /></p>
+              <app-ek-listesi [ekler]="k.ekler" />
               @if (sahibi(k.kullanici)) {
                 <p-button
                   label="Düzenle"
@@ -74,8 +76,8 @@
 
               @let kp = puanBilgisi({ konuId: k.id });
               <p-rating
-                [ngModel]="kimlik.kullanici() ? kp.benim : kp.ortalama"
-                [readonly]="!kimlik.kullanici()"
+                [ngModel]="kimlik.kullanici() && !sahibi(k.kullanici) ? kp.benim : kp.ortalama"
+                [readonly]="!kimlik.kullanici() || sahibi(k.kullanici)"
                 (onRate)="puanVer($event.value, { konuId: k.id })"
               />
               <small>&nbsp; Ortalama {{ kp.ortalama | number: '1.1-1' }} / 5 ({{ kp.sayi }} oy)</small>
@@ -113,6 +115,7 @@
                   [(ngModel)]="duzenlenenMetin"
                   [fluid]="true"
                 ></textarea>
+                <app-ek-secici [(ekler)]="duzenlenenEkler" />
                 <p-button label="Kaydet" icon="pi pi-check" size="small" (onClick)="yorumuKaydet(y)" />
                 <p-button
                   label="Vazgeç"
@@ -122,7 +125,8 @@
                   (onClick)="duzenlenenYorumId.set(null)"
                 />
               } @else {
-                <p class="metin">{{ y.icerik }}</p>
+                <p class="metin"><app-link-metin [metin]="y.icerik" /></p>
+                <app-ek-listesi [ekler]="y.ekler" />
                 @if (sahibi(y.kullanici)) {
                   <p-button
                     label="Düzenle"
@@ -155,8 +159,8 @@
 
                 @let yp = puanBilgisi({ yorumId: y.id });
                 <p-rating
-                  [ngModel]="kimlik.kullanici() ? yp.benim : yp.ortalama"
-                  [readonly]="!kimlik.kullanici()"
+                  [ngModel]="kimlik.kullanici() && !sahibi(y.kullanici) ? yp.benim : yp.ortalama"
+                  [readonly]="!kimlik.kullanici() || sahibi(y.kullanici)"
                   (onRate)="puanVer($event.value, { yorumId: y.id })"
                 />
                 <small>&nbsp; Ortalama {{ yp.ortalama | number: '1.1-1' }} / 5 ({{ yp.sayi }} oy)</small>
@@ -176,6 +180,7 @@
             [(ngModel)]="yeniYorum"
             [fluid]="true"
           ></textarea>
+          <app-ek-secici [(ekler)]="yeniYorumEkleri" />
           <p-button label="Gönder" icon="pi pi-send" severity="success" (onClick)="yorumEkle(k)" />
         } @else {
           <p-button

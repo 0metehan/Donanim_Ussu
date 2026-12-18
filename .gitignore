@@ -34,3 +34,6 @@ build/
 
 ### Kisisel ayarlar (sifreler) ###
 application-local.properties
+
+### Kullanicilarin yukledigi dosyalar ###
+yuklemeler/
