@@ -34,15 +34,15 @@ public class KonuService {
         if (ara != null && !ara.isBlank()) {
             liste = repository.ara(ara.trim());
         } else if (kategoriId != null) {
-            liste = repository.findByKategoriIdOrderByOlusturmaTarihiDesc(kategoriId);
+            liste = repository.kategorininKonulari(kategoriId);
         } else {
-            liste = repository.findAll();
+            liste = repository.tumKonular();
         }
         return liste.stream().filter(k -> !k.isGizli()).toList();
     }
 
     public Optional<Konu> getir(Long id) {
-        return repository.findById(id).filter(k -> !k.isGizli() || yetkiKontrol.gorebilir(k.getKullanici()));
+        return repository.getir(id).filter(k -> !k.isGizli() || yetkiKontrol.gorebilir(k.getKullanici()));
     }
 
     public Konu ekle(Konu konu) {
@@ -90,7 +90,7 @@ public class KonuService {
     }
 
     private Konu bul(Long id) {
-        return repository.findById(id)
+        return repository.getir(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Konu bulunamadi"));
     }
 

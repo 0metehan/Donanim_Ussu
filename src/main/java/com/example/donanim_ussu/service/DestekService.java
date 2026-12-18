@@ -38,12 +38,12 @@ public class DestekService {
     }
 
     public List<DestekTalebi> benimkiler() {
-        return repository.findByKullaniciIdOrderByOlusturmaTarihiDesc(yetkiKontrol.girisYapan().getId());
+        return repository.kullanicininTalepleri(yetkiKontrol.girisYapan().getId());
     }
 
     public List<DestekTalebi> tumu() {
         yetkiKontrol.yetkiliMi();
-        return repository.findAllByOrderByOlusturmaTarihiDesc();
+        return repository.tumTalepler();
     }
 
     // Açık talebi moderatör üstlenir

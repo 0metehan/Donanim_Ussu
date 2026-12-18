@@ -32,18 +32,18 @@ public class YorumService {
     public List<Yorum> tumunuGetir(Long konuId, Long kullaniciId) {
         List<Yorum> liste;
         if (kullaniciId != null) {
-            liste = repository.findByKullaniciIdOrderByOlusturmaTarihiDesc(kullaniciId);
+            liste = repository.kullanicininYorumlari(kullaniciId);
         } else if (konuId != null) {
-            liste = repository.findByKonuIdOrderByOlusturmaTarihiAsc(konuId);
+            liste = repository.konununYorumlari(konuId);
         } else {
-            liste = repository.findAll();
+            liste = repository.tumYorumlar();
         }
         // Gizlenen yorumlar ve gizlenen konuların yorumları listelenmez
         return liste.stream().filter(y -> !y.isGizli() && !y.getKonu().isGizli()).toList();
     }
 
     public Optional<Yorum> getir(Long id) {
-        return repository.findById(id)
+        return repository.getir(id)
                 .filter(y -> (!y.isGizli() && !y.getKonu().isGizli()) || yetkiKontrol.gorebilir(y.getKullanici()));
     }
 
@@ -84,7 +84,7 @@ public class YorumService {
     }
 
     private Yorum bul(Long id) {
-        return repository.findById(id)
+        return repository.getir(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Yorum bulunamadi"));
     }
 }

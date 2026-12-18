@@ -31,7 +31,7 @@ public class DegerlendirmeService {
     }
 
     public List<Degerlendirme> tumu() {
-        return repository.findAll();
+        return repository.tumPuanlar();
     }
 
     public List<Degerlendirme> kullaniciIcin(Long kullaniciId) {
@@ -52,8 +52,8 @@ public class DegerlendirmeService {
         }
         // Puanlanan içeriğin sahibini bul; kişi kendi içeriğini puanlayamaz
         Kullanici sahip = gelen.getKonu() != null
-                ? konuRepository.findById(gelen.getKonu().getId()).map(Konu::getKullanici).orElse(null)
-                : yorumRepository.findById(gelen.getYorum().getId()).map(Yorum::getKullanici).orElse(null);
+                ? konuRepository.getir(gelen.getKonu().getId()).map(Konu::getKullanici).orElse(null)
+                : yorumRepository.getir(gelen.getYorum().getId()).map(Yorum::getKullanici).orElse(null);
         if (sahip == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Puanlanacak icerik bulunamadi");
         }
@@ -63,8 +63,8 @@ public class DegerlendirmeService {
         // Gelen id'ye güvenilmez: kişinin önceki puanı varsa o güncellenir, yoksa yeni kayıt açılır
         gelen.setId(null);
         Degerlendirme d = gelen.getKonu() != null
-                ? repository.findByKullaniciIdAndKonuId(ben.getId(), gelen.getKonu().getId()).orElse(gelen)
-                : repository.findByKullaniciIdAndYorumId(ben.getId(), gelen.getYorum().getId()).orElse(gelen);
+                ? repository.kullanicininKonuPuani(ben.getId(), gelen.getKonu().getId()).orElse(gelen)
+                : repository.kullanicininYorumPuani(ben.getId(), gelen.getYorum().getId()).orElse(gelen);
         d.setKullanici(ben);
         d.setPuan(gelen.getPuan());
         repository.save(d);

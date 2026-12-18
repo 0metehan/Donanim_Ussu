@@ -27,7 +27,7 @@ public class RaporService {
 
     public List<Rapor> tumunuGetir() {
         yetkiKontrol.yetkiliMi();
-        return repository.findAllByOrderByOlusturmaTarihiDesc();
+        return repository.tumRaporlar();
     }
 
     public void ekle(Rapor rapor) {

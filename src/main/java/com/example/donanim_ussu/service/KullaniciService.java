@@ -49,7 +49,7 @@ public class KullaniciService {
         if (hataliDeneme.getOrDefault(kullaniciAdi, 0) >= 5) {
             throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "Cok fazla hatali deneme, biraz sonra tekrar dene");
         }
-        Kullanici kullanici = repository.findByKullaniciAdi(kullaniciAdi).orElse(null);
+        Kullanici kullanici = repository.kullaniciAdinaGore(kullaniciAdi).orElse(null);
         if (kullanici == null || !kullanici.getSifreHash().equals(hashle(sifre))) {
             hataliDeneme.merge(kullaniciAdi, 1, Integer::sum);
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Kullanici adi veya sifre hatali");
@@ -96,7 +96,7 @@ public class KullaniciService {
         }
         if (kullaniciAdi != null && !kullaniciAdi.isBlank()) {
             kullaniciAdiDenetle(kullaniciAdi);
-            if (repository.existsByKullaniciAdiAndIdNot(kullaniciAdi, ben.getId())) {
+            if (repository.kullaniciAdiBaskasindaVarMi(kullaniciAdi, ben.getId())) {
                 throw new ResponseStatusException(HttpStatus.CONFLICT, "Bu kullanici adi alinmis");
             }
             ben.setKullaniciAdi(kullaniciAdi);
@@ -106,7 +106,7 @@ public class KullaniciService {
             if (eposta.length() > 100 || !eposta.matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+")) {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Gecersiz e-posta");
             }
-            if (repository.existsByEpostaAndIdNot(eposta, ben.getId())) {
+            if (repository.epostaBaskasindaVarMi(eposta, ben.getId())) {
                 throw new ResponseStatusException(HttpStatus.CONFLICT, "Bu e-posta baska bir hesapta kayitli");
             }
             ben.setEposta(eposta);

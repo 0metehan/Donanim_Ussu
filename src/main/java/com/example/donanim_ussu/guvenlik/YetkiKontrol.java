@@ -24,7 +24,7 @@ public class YetkiKontrol {
         if (kimlik == null || kimlik instanceof AnonymousAuthenticationToken) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Giris yapmaniz gerekiyor");
         }
-        Kullanici kullanici = repository.findByKullaniciAdi(kimlik.getName())
+        Kullanici kullanici = repository.kullaniciAdinaGore(kimlik.getName())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Kullanici bulunamadi"));
         if (kullanici.isBanli()) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Hesabiniz banlandi");
