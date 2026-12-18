@@ -21,7 +21,15 @@ export interface Kullanici {
 // Seçilebilen hazır profil fotoğrafları.
 // Fotoğrafı frontend/public/avatarlar/ klasörüne koy, dosya adını buraya ekle. Örn: 'islemci.png'
 // (Sadece harf, rakam, - ve _ içeren adlar; uzantı png, jpg, jpeg, webp, svg ya da gif olmalı.)
-export const AVATARLAR: string[] = ["pro1.svg"];
+export const AVATARLAR: string[] = [
+  'pro1.svg',
+  'islemci.svg',
+  'ekran-karti.svg',
+  'ram.svg',
+  'klavye.svg',
+  'fare.svg',
+  'kulaklik.svg',
+];
 
 // Avatar dosya adını tarayıcıdaki adrese çevirir; avatar yoksa undefined döner (ikon gösterilir)
 export function avatarAdresi(avatar?: string | null): string | undefined {
