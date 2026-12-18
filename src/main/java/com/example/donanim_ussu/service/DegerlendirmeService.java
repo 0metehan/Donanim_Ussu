@@ -60,6 +60,10 @@ public class DegerlendirmeService {
         if (sahip.getId().equals(ben.getId())) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Kendi icerigini puanlayamazsin");
         }
+        // Silinen kullanıcıların içerikleri puanlanamaz (silinince adı "Silinen kullanıcı #id" olur)
+        if (sahip.getKullaniciAdi().startsWith("Silinen kullanıcı")) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Silinen kullanicinin icerigi puanlanamaz");
+        }
         // Gelen id'ye güvenilmez: kişinin önceki puanı varsa o güncellenir, yoksa yeni kayıt açılır
         gelen.setId(null);
         Degerlendirme d = gelen.getKonu() != null

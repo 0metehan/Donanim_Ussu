@@ -2,9 +2,12 @@ package com.example.donanim_ussu.service;
 
 import com.example.donanim_ussu.entity.Kullanici;
 import com.example.donanim_ussu.entity.Rapor;
+import com.example.donanim_ussu.entity.Rol;
 import com.example.donanim_ussu.guvenlik.YetkiKontrol;
+import com.example.donanim_ussu.repository.KonuRepository;
 import com.example.donanim_ussu.repository.KullaniciRepository;
 import com.example.donanim_ussu.repository.RaporRepository;
+import com.example.donanim_ussu.repository.YorumRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,11 +20,16 @@ public class RaporService {
 
     private final RaporRepository repository;
     private final KullaniciRepository kullaniciRepository;
+    private final KonuRepository konuRepository;
+    private final YorumRepository yorumRepository;
     private final YetkiKontrol yetkiKontrol;
 
-    public RaporService(RaporRepository repository, KullaniciRepository kullaniciRepository, YetkiKontrol yetkiKontrol) {
+    public RaporService(RaporRepository repository, KullaniciRepository kullaniciRepository,
+                        KonuRepository konuRepository, YorumRepository yorumRepository, YetkiKontrol yetkiKontrol) {
         this.repository = repository;
         this.kullaniciRepository = kullaniciRepository;
+        this.konuRepository = konuRepository;
+        this.yorumRepository = yorumRepository;
         this.yetkiKontrol = yetkiKontrol;
     }
 
@@ -37,6 +45,13 @@ public class RaporService {
         }
         if (rapor.getSebep() == null || rapor.getSebep().isBlank() || rapor.getSebep().length() > 500) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Sebep 1-500 karakter olmali");
+        }
+        // Adminlerin konu ve yorumları raporlanamaz
+        Kullanici sahip = rapor.getKonu() != null
+                ? konuRepository.getir(rapor.getKonu().getId()).orElseThrow().getKullanici()
+                : yorumRepository.getir(rapor.getYorum().getId()).orElseThrow().getKullanici();
+        if (sahip.getRol() == Rol.ADMIN) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Adminin icerigi raporlanamaz");
         }
         rapor.setId(null);
         rapor.setKullanici(yetkiKontrol.girisYapan());

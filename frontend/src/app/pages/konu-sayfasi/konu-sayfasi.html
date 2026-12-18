@@ -63,7 +63,7 @@
                   (onClick)="konuyuSil(k)"
                 />
               }
-              @if (kimlik.kullanici() && !sahibi(k.kullanici)) {
+              @if (kimlik.kullanici() && !sahibi(k.kullanici) && k.kullanici.rol !== 'ADMIN') {
                 <p-button
                   label="Raporla"
                   icon="pi pi-flag"
@@ -74,13 +74,15 @@
                 />
               }
 
-              @let kp = puanBilgisi({ konuId: k.id });
-              <p-rating
-                [ngModel]="kimlik.kullanici() && !sahibi(k.kullanici) ? kp.benim : kp.ortalama"
-                [readonly]="!kimlik.kullanici() || sahibi(k.kullanici)"
-                (onRate)="puanVer($event.value, { konuId: k.id })"
-              />
-              <small>&nbsp; Ortalama {{ kp.ortalama | number: '1.1-1' }} / 5 ({{ kp.sayi }} oy)</small>
+              @if (!silinmis(k.kullanici)) {
+                @let kp = puanBilgisi({ konuId: k.id });
+                <p-rating
+                  [ngModel]="kimlik.kullanici() && !sahibi(k.kullanici) ? kp.benim : kp.ortalama"
+                  [readonly]="!kimlik.kullanici() || sahibi(k.kullanici)"
+                  (onRate)="puanVer($event.value, { konuId: k.id })"
+                />
+                <small>&nbsp; Ortalama {{ kp.ortalama | number: '1.1-1' }} / 5 ({{ kp.sayi }} oy)</small>
+              }
             }
           </div>
         </div>
@@ -146,7 +148,7 @@
                     (onClick)="yorumuSil(y)"
                   />
                 }
-                @if (kimlik.kullanici() && !sahibi(y.kullanici)) {
+                @if (kimlik.kullanici() && !sahibi(y.kullanici) && y.kullanici.rol !== 'ADMIN') {
                   <p-button
                     label="Raporla"
                     icon="pi pi-flag"
@@ -157,13 +159,15 @@
                   />
                 }
 
-                @let yp = puanBilgisi({ yorumId: y.id });
-                <p-rating
-                  [ngModel]="kimlik.kullanici() && !sahibi(y.kullanici) ? yp.benim : yp.ortalama"
-                  [readonly]="!kimlik.kullanici() || sahibi(y.kullanici)"
-                  (onRate)="puanVer($event.value, { yorumId: y.id })"
-                />
-                <small>&nbsp; Ortalama {{ yp.ortalama | number: '1.1-1' }} / 5 ({{ yp.sayi }} oy)</small>
+                @if (!silinmis(y.kullanici)) {
+                  @let yp = puanBilgisi({ yorumId: y.id });
+                  <p-rating
+                    [ngModel]="kimlik.kullanici() && !sahibi(y.kullanici) ? yp.benim : yp.ortalama"
+                    [readonly]="!kimlik.kullanici() || sahibi(y.kullanici)"
+                    (onRate)="puanVer($event.value, { yorumId: y.id })"
+                  />
+                  <small>&nbsp; Ortalama {{ yp.ortalama | number: '1.1-1' }} / 5 ({{ yp.sayi }} oy)</small>
+                }
               }
             </div>
           </div>

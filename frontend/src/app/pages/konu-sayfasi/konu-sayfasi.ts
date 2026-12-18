@@ -93,6 +93,11 @@ export class KonuSayfasi {
     );
   }
 
+  // Silinen kullanıcının adı "Silinen kullanıcı #id" olur
+  protected silinmis(kullanici: Kullanici): boolean {
+    return kullanici.kullaniciAdi.startsWith('Silinen kullanıcı');
+  }
+
   protected sahibi(kullanici: Kullanici): boolean {
     return this.kimlik.kullanici()?.id === kullanici.id;
   }
