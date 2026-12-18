@@ -1,0 +1,30 @@
+<p-dialog header="Destek" [(visible)]="acik" [modal]="true" [style]="{ width: '46rem' }">
+  <form class="form-izgara" (ngSubmit)="gonder()">
+    <label class="form-etiket" for="destekBaslik">Konu:</label>
+    <input pInputText id="destekBaslik" name="baslik" maxlength="150" [(ngModel)]="baslik" [fluid]="true" />
+
+    <label class="form-etiket" for="destekMesaj">Mesaj:</label>
+    <textarea pTextarea id="destekMesaj" name="mesaj" rows="5" [(ngModel)]="mesaj" [fluid]="true"></textarea>
+
+    <span></span>
+    <div>
+      <p-button type="submit" label="Gönder" icon="pi pi-send" severity="success" />
+    </div>
+  </form>
+
+  <p-divider />
+
+  <h3>Taleplerim</h3>
+  @for (t of taleplerim(); track t.id) {
+    <p-tag [value]="durumlar[t.durum]" />
+    <strong> {{ t.baslik }}</strong>
+    <div><small>{{ t.olusturmaTarihi | date: 'dd.MM.yyyy HH:mm' }}</small></div>
+    <p>{{ t.mesaj }}</p>
+    @if (t.cevap) {
+      <p-message severity="success">{{ t.cevap }}</p-message>
+    }
+    <p-divider />
+  } @empty {
+    <small>Henüz destek talebin yok.</small>
+  }
+</p-dialog>

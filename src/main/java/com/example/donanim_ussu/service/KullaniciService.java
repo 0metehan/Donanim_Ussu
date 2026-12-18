@@ -5,13 +5,13 @@ import com.example.donanim_ussu.guvenlik.JwtUtil;
 import com.example.donanim_ussu.guvenlik.YetkiKontrol;
 import com.example.donanim_ussu.repository.KullaniciRepository;
 import org.springframework.http.HttpStatus;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -34,28 +34,27 @@ public class KullaniciService {
         this.dilFiltresi = dilFiltresi;
     }
 
-    // Kullanıcı adı başına üst üste 5 hatalı denemeden sonra 5 dakika giriş kapalı
+    // Kullanıcı adı -> hatalı giriş sayısı; 5 olunca giriş kapanır, sayaçlar her 5 dakikada sıfırlanır
     private final Map<String, Integer> hataliDeneme = new ConcurrentHashMap<>();
-    private final Map<String, Instant> kilitliKadar = new ConcurrentHashMap<>();
+
+    @Scheduled(fixedRate = 5 * 60 * 1000)
+    public void denemeleriSifirla() {
+        hataliDeneme.clear();
+    }
 
     public String giris(String kullaniciAdi, String sifre) {
         if (kullaniciAdi == null || sifre == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Kullanici adi ve sifre gerekli");
         }
-        Instant kilit = kilitliKadar.get(kullaniciAdi);
-        if (kilit != null && Instant.now().isBefore(kilit)) {
-            throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "Cok fazla hatali deneme, 5 dakika sonra tekrar dene");
+        if (hataliDeneme.getOrDefault(kullaniciAdi, 0) >= 5) {
+            throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "Cok fazla hatali deneme, biraz sonra tekrar dene");
         }
         Kullanici kullanici = repository.findByKullaniciAdi(kullaniciAdi).orElse(null);
         if (kullanici == null || !kullanici.getSifreHash().equals(hashle(sifre))) {
-            if (hataliDeneme.merge(kullaniciAdi, 1, Integer::sum) >= 5) {
-                hataliDeneme.remove(kullaniciAdi);
-                kilitliKadar.put(kullaniciAdi, Instant.now().plusSeconds(300));
-            }
+            hataliDeneme.merge(kullaniciAdi, 1, Integer::sum);
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Kullanici adi veya sifre hatali");
         }
         hataliDeneme.remove(kullaniciAdi);
-        kilitliKadar.remove(kullaniciAdi);
         if (kullanici.isBanli()) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Hesabiniz banlandi");
         }
@@ -89,6 +88,41 @@ public class KullaniciService {
         return repository.save(ben);
     }
 
+    // Mevcut şifre doğruysa sadece dolu gelen alan (ad, e-posta ya da şifre) güncellenir
+    public String bilgileriGuncelle(String kullaniciAdi, String eposta, String mevcutSifre, String yeniSifre) {
+        Kullanici ben = yetkiKontrol.girisYapan();
+        if (mevcutSifre == null || !ben.getSifreHash().equals(hashle(mevcutSifre))) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Mevcut sifre hatali");
+        }
+        if (kullaniciAdi != null && !kullaniciAdi.isBlank()) {
+            kullaniciAdiDenetle(kullaniciAdi);
+            if (repository.existsByKullaniciAdiAndIdNot(kullaniciAdi, ben.getId())) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "Bu kullanici adi alinmis");
+            }
+            ben.setKullaniciAdi(kullaniciAdi);
+        }
+
+        if (eposta != null && !eposta.isBlank()) {
+            if (eposta.length() > 100 || !eposta.matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+")) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Gecersiz e-posta");
+            }
+            if (repository.existsByEpostaAndIdNot(eposta, ben.getId())) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "Bu e-posta baska bir hesapta kayitli");
+            }
+            ben.setEposta(eposta);
+        }
+
+        if (yeniSifre != null && !yeniSifre.isEmpty()) {
+            if (yeniSifre.length() < 6) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Yeni sifre en az 6 karakter olmali");
+            }
+            ben.setSifreHash(hashle(yeniSifre));
+        }
+
+        repository.save(ben);
+        return jwtUtil.tokenUret(ben.getKullaniciAdi());
+    }
+
     public Kullanici ben() {
         return yetkiKontrol.girisYapan();
     }
@@ -101,18 +135,6 @@ public class KullaniciService {
         kullanici.setId(null);
         kullaniciAdiDenetle(kullanici.getKullaniciAdi());
         kullanici.setSifreHash(hashle(kullanici.getSifreHash()));
-        return repository.save(kullanici);
-    }
-
-    public Kullanici guncelle(Long id, Kullanici yeni) {
-        Kullanici kullanici = repository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Kullanici bulunamadi"));
-        yetkiKontrol.sahibiVeyaYetkili(kullanici);
-        kullaniciAdiDenetle(yeni.getKullaniciAdi());
-        kullanici.setKullaniciAdi(yeni.getKullaniciAdi());
-        kullanici.setEposta(yeni.getEposta());
-        kullanici.setSifreHash(hashle(yeni.getSifreHash()));
-        kullanici.setRol(yeni.getRol());
         return repository.save(kullanici);
     }
 

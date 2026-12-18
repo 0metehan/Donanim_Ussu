@@ -35,6 +35,21 @@
           severity="danger"
           routerLink="/raporlar"
         />
+        <p-button
+          label="Destek Talepleri"
+          icon="pi pi-headphones"
+          [text]="true"
+          severity="warn"
+          routerLink="/destek-talepleri"
+        />
+      } @else {
+        <p-button
+          label="Destek"
+          icon="pi pi-question-circle"
+          [text]="true"
+          severity="secondary"
+          (onClick)="destekAcik.set(true)"
+        />
       }
       <!-- Avatar ve kullanıcı adı yan yana, dikeyde ortalı -->
       <span style="display: inline-flex; align-items: center">
@@ -85,3 +100,5 @@
     />
   </ng-template>
 </p-menubar>
+
+<app-destek-penceresi [(acik)]="destekAcik" />

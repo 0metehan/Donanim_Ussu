@@ -14,7 +14,7 @@
       pInputText
       id="konuBaslik"
       name="baslik"
-      [maxlength]="enFazlaBaslik"
+      maxlength="200"
       placeholder="Konunun başlığı"
       [(ngModel)]="baslik"
       [fluid]="true"
@@ -55,7 +55,6 @@
         label="Konuyu Aç"
         icon="pi pi-send"
         severity="success"
-        [loading]="gonderiliyor()"
       />
     </div>
   </form>

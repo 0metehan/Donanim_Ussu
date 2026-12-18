@@ -22,6 +22,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/raporlar/raporlar').then((m) => m.Raporlar),
   },
   {
+    path: 'destek-talepleri',
+    title: 'Destek Talepleri - Donanım Üssü',
+    loadComponent: () => import('./pages/destek-talepleri/destek-talepleri').then((m) => m.DestekTalepleri),
+  },
+  {
     path: 'profil/:id',
     title: 'Profil - Donanım Üssü',
     loadComponent: () => import('./pages/profil/profil').then((m) => m.Profil),

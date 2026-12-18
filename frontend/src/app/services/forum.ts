@@ -1,7 +1,7 @@
 import { Service, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Degerlendirme, Kategori, Konu, Kullanici, Rapor, Yorum } from '../models/modeller';
+import { Degerlendirme, DestekTalebi, Kategori, Konu, Kullanici, Rapor, Yorum } from '../models/modeller';
 
 @Service()
 export class Forum {
@@ -121,11 +121,40 @@ export class Forum {
     return this.http.delete<void>(`/api/Kullanici/${id}`);
   }
 
+  bilgileriGuncelle(bilgiler: {
+    kullaniciAdi: string;
+    eposta: string;
+    mevcutSifre: string;
+    yeniSifre: string;
+  }): Observable<{ token: string }> {
+    return this.http.put<{ token: string }>('/api/Kullanici/bilgiler', bilgiler);
+  }
+
   avatarGuncelle(avatar: string): Observable<Kullanici> {
     return this.http.put<Kullanici>('/api/Kullanici/avatar', { avatar });
   }
 
   raporKapat(id: number): Observable<void> {
     return this.http.delete<void>(`/api/Rapor/${id}`);
+  }
+
+  destekAc(baslik: string, mesaj: string): Observable<DestekTalebi> {
+    return this.http.post<DestekTalebi>('/api/Destek', { baslik, mesaj });
+  }
+
+  destekTaleplerim(): Observable<DestekTalebi[]> {
+    return this.http.get<DestekTalebi[]>('/api/Destek/benim');
+  }
+
+  destekTalepleri(): Observable<DestekTalebi[]> {
+    return this.http.get<DestekTalebi[]>('/api/Destek');
+  }
+
+  destekUstlen(id: number): Observable<void> {
+    return this.http.post<void>(`/api/Destek/${id}/ustlen`, {});
+  }
+
+  destekKapat(id: number, cevap: string): Observable<void> {
+    return this.http.post<void>(`/api/Destek/${id}/kapat`, { cevap });
   }
 }

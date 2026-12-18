@@ -57,6 +57,12 @@ export class Kimlik {
       .pipe(switchMap(() => this.girisYap(kullaniciAdi, sifre, true)));
   }
 
+  // Kullanıcı adı değişince eski token geçersiz olur; yeni token eskisinin durduğu yere yazılır
+  tokenYenile(token: string) {
+    (localStorage.getItem('token') ? localStorage : sessionStorage).setItem('token', token);
+    return this.http.get<Kullanici>('/api/Kullanici/ben').pipe(tap((k) => this.kullanici.set(k)));
+  }
+
   cikisYap(): void {
     localStorage.removeItem('token');
     sessionStorage.removeItem('token');

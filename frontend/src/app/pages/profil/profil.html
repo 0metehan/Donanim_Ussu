@@ -18,6 +18,13 @@
         Üyelik: {{ k.olusturmaTarihi | date: 'dd.MM.yyyy' }}
         @if (benimProfilim()) {
           <p-button
+            label="Bilgilerimi düzenle"
+            icon="pi pi-user-edit"
+            size="small"
+            [text]="true"
+            (onClick)="bilgiPenceresiniAc()"
+          />
+          <p-button
             label="Fotoğrafı değiştir"
             icon="pi pi-image"
             size="small"
@@ -101,4 +108,41 @@
   } @empty {
     <p>Henüz seçilebilecek fotoğraf eklenmemiş.</p>
   }
+</p-dialog>
+
+<p-dialog header="Bilgilerimi düzenle" [(visible)]="bilgiPenceresiAcik" [modal]="true" [style]="{ width: '40rem' }">
+  <!-- Her sekmede tek bir bilgi değişir -->
+  <p-tabs [(value)]="sekme">
+    <p-tablist>
+      <p-tab value="ad">Kullanıcı adı</p-tab>
+      <p-tab value="eposta">E-posta</p-tab>
+      <p-tab value="sifre">Şifre</p-tab>
+    </p-tablist>
+  </p-tabs>
+
+  <form class="form-izgara" (ngSubmit)="bilgileriKaydet()" style="margin-top: 1rem">
+    @if (sekme === 'ad') {
+      <label class="form-etiket" for="bilgiAd">Yeni kullanıcı adı:</label>
+      <input pInputText id="bilgiAd" name="kullaniciAdi" [(ngModel)]="bilgi.kullaniciAdi" [fluid]="true" />
+    }
+    @if (sekme === 'eposta') {
+      <label class="form-etiket" for="bilgiEposta">Yeni e-posta:</label>
+      <input pInputText id="bilgiEposta" name="eposta" type="email" [(ngModel)]="bilgi.eposta" [fluid]="true" />
+    }
+    @if (sekme === 'sifre') {
+      <label class="form-etiket" for="bilgiYeniSifre">Yeni şifre:</label>
+      <p-password inputId="bilgiYeniSifre" name="yeniSifre" [feedback]="false" [toggleMask]="true" [(ngModel)]="bilgi.yeniSifre" [fluid]="true" />
+
+      <label class="form-etiket" for="bilgiYeniSifreTekrar">Yeni şifre (tekrar):</label>
+      <p-password inputId="bilgiYeniSifreTekrar" name="yeniSifreTekrar" [feedback]="false" [toggleMask]="true" [(ngModel)]="bilgi.yeniSifreTekrar" [fluid]="true" />
+    }
+
+    <label class="form-etiket" for="bilgiMevcutSifre">Mevcut şifre:</label>
+    <p-password inputId="bilgiMevcutSifre" name="mevcutSifre" [feedback]="false" [toggleMask]="true" [(ngModel)]="bilgi.mevcutSifre" [fluid]="true" />
+
+    <span></span>
+    <div>
+      <p-button type="submit" label="Kaydet" icon="pi pi-check" severity="success" />
+    </div>
+  </form>
 </p-dialog>

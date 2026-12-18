@@ -24,7 +24,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -46,8 +45,8 @@ public class DosyaController {
     private final YetkiKontrol yetkiKontrol;
     private final EntityManager em;
 
-    // Kullanıcı id -> son bir saatteki yükleme zamanları
-    private final Map<Long, List<Instant>> yuklemeler = new ConcurrentHashMap<>();
+    // Kullanıcı id -> bu saat içinde yüklediği dosya sayısı (her saat sıfırlanır)
+    private final Map<Long, Integer> yuklemeSayisi = new ConcurrentHashMap<>();
 
     public DosyaController(YetkiKontrol yetkiKontrol, EntityManager em) {
         this.yetkiKontrol = yetkiKontrol;
@@ -64,13 +63,8 @@ public class DosyaController {
         }
 
         // Bir kullanıcı saatte en fazla 20 dosya yükleyebilir (diski doldurmayı engeller)
-        List<Instant> zamanlar = yuklemeler.computeIfAbsent(kullaniciId, k -> new ArrayList<>());
-        synchronized (zamanlar) {
-            zamanlar.removeIf(z -> z.isBefore(Instant.now().minus(1, ChronoUnit.HOURS)));
-            if (zamanlar.size() >= SAATLIK_SINIR) {
-                throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "Saatte en fazla 20 dosya yuklenebilir");
-            }
-            zamanlar.add(Instant.now());
+        if (yuklemeSayisi.merge(kullaniciId, 1, Integer::sum) > SAATLIK_SINIR) {
+            throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "Saatte en fazla 20 dosya yuklenebilir");
         }
 
         String yeniAd = UUID.randomUUID() + "." + uzanti;
@@ -87,6 +81,11 @@ public class DosyaController {
         return ResponseEntity.ok()
                 .contentType(MediaTypeFactory.getMediaType(ad).orElse(MediaType.APPLICATION_OCTET_STREAM))
                 .body(new FileSystemResource(KLASOR.resolve(ad)));
+    }
+
+    @Scheduled(fixedRate = 60 * 60 * 1000)
+    public void sayaclariSifirla() {
+        yuklemeSayisi.clear();
     }
 
     // Her gece 04:00'te: bir günden eski olup hiçbir konu/yoruma eklenmemiş dosyaları siler

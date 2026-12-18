@@ -32,7 +32,7 @@ public class KonuService {
     public List<Konu> tumunuGetir(Long kategoriId, String ara) {
         List<Konu> liste;
         if (ara != null && !ara.isBlank()) {
-            liste = repository.findByBaslikContainingOrderByOlusturmaTarihiDesc(ara.trim());
+            liste = repository.ara(ara.trim());
         } else if (kategoriId != null) {
             liste = repository.findByKategoriIdOrderByOlusturmaTarihiDesc(kategoriId);
         } else {

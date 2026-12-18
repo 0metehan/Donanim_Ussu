@@ -7,10 +7,11 @@ import { Menubar } from 'primeng/menubar';
 import { InputText } from 'primeng/inputtext';
 import { avatarAdresi } from '../../models/modeller';
 import { Forum } from '../../services/forum';
+import { DestekPenceresi } from '../destek-penceresi/destek-penceresi';
 import { Kimlik } from '../../services/kimlik';
 
 @Component({
-  imports: [RouterLink, Avatar, Button, Menubar, InputText],
+  imports: [RouterLink, Avatar, Button, DestekPenceresi, Menubar, InputText],
   selector: 'app-ust-bar',
   templateUrl: './ust-bar.html',
 })
@@ -22,6 +23,7 @@ export class UstBar {
   protected readonly avatarAdresi = avatarAdresi;
 
   protected readonly karanlik = signal(false);
+  protected readonly destekAcik = signal(false);
 
   protected readonly menu = signal<MenuItem[]>(this.menuOlustur([]));
 

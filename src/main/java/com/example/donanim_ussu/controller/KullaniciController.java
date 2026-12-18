@@ -40,6 +40,14 @@ public class KullaniciController {
         return service.avatarGuncelle(istek.get("avatar"));
     }
 
+    // Giriş yapan kullanıcı kendi adını, e-postasını ve şifresini değiştirir; ad değişebildiği için yeni token döner
+    @PutMapping("/bilgiler")
+    public Map<String, String> bilgiler(@RequestBody Map<String, String> istek) {
+        String token = service.bilgileriGuncelle(istek.get("kullaniciAdi"), istek.get("eposta"),
+                istek.get("mevcutSifre"), istek.get("yeniSifre"));
+        return Map.of("token", token);
+    }
+
     @GetMapping("/ben")
     public Kullanici ben() {
         return service.ben();
@@ -59,11 +67,6 @@ public class KullaniciController {
     @PostMapping
     public Kullanici ekle(@RequestBody Kullanici kullanici) {
         return service.ekle(kullanici);
-    }
-
-    @PutMapping("/{id}")
-    public Kullanici guncelle(@PathVariable Long id, @RequestBody Kullanici kullanici) {
-        return service.guncelle(id, kullanici);
     }
 
     @DeleteMapping("/{id}")

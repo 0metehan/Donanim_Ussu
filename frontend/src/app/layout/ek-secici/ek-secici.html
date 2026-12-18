@@ -12,7 +12,7 @@
 @if (ekler().length) {
   <div class="ekler">
     @for (ek of ekler(); track $index) {
-      <p-chip [label]="kisaAd(ek)" [icon]="ikonlar[ekTuru(ek)]" [removable]="true" (onRemove)="kaldir($index)" />
+      <p-chip [label]="ekTuru(ek) === 'video' ? 'Video' : 'Fotoğraf'" [removable]="true" (onRemove)="kaldir($index)" />
     }
   </div>
 }

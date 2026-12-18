@@ -6,7 +6,15 @@ type Parca = { metin: string; link?: boolean };
 // innerHTML kullanılmaz: metin her zaman düz yazı olarak basılır, sadece bulunan linkler <a> olur.
 @Component({
   selector: 'app-link-metin',
-  template: `@for (p of parcalar(); track $index) {@if (p.link) {<a [href]="p.metin" target="_blank" rel="noopener noreferrer"><i class="pi pi-link"></i> {{ p.metin }}</a>} @else {<span>{{ p.metin }}</span>}}`,
+  template: `
+    @for (p of parcalar(); track $index) {
+      @if (p.link) {
+        <a [href]="p.metin" target="_blank" rel="noopener noreferrer"><i class="pi pi-link"></i> {{ p.metin }}</a>
+      } @else {
+        <span>{{ p.metin }}</span>
+      }
+    }
+  `,
 })
 export class LinkMetin {
   readonly metin = input('');

@@ -1,0 +1,51 @@
+<main style="padding: 1rem">
+  <p-card header="Destek Talepleri">
+    <p-table [value]="talepler()" [paginator]="true" [rows]="15" stripedRows size="small">
+      <ng-template #header>
+        <tr>
+          <th>Tarih</th>
+          <th>Açan</th>
+          <th>Talep</th>
+          <th>Durum</th>
+          <th>İlgilenen</th>
+          <th></th>
+        </tr>
+      </ng-template>
+
+      <ng-template #body let-t>
+        <tr>
+          <td>{{ t.olusturmaTarihi | date: 'dd.MM.yyyy HH:mm' }}</td>
+          <td>{{ t.kullanici.kullaniciAdi }}</td>
+          <td class="uzun-metin">
+            <strong>{{ t.baslik }}</strong>
+            <div>{{ t.mesaj }}</div>
+            @if (t.cevap) {
+              <div><small>Cevap: {{ t.cevap }}</small></div>
+            }
+          </td>
+          <td><p-tag [value]="durumlar[t.durum]" /></td>
+          <td>{{ t.ilgilenen?.kullaniciAdi }}</td>
+          <td>
+            @if (t.durum === 'ACIK') {
+              <p-button label="Üstlen" size="small" (onClick)="ustlen(t)" />
+            }
+            @if (t.durum === 'ILGILENILIYOR' && t.ilgilenen?.id === kimlik.kullanici()?.id) {
+              <p-button label="Cevapla" size="small" severity="success" (onClick)="cevapla(t)" />
+            }
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-card>
+</main>
+
+<p-dialog
+  header="Cevapla"
+  [visible]="secilen() !== null"
+  (visibleChange)="$event || secilen.set(null)"
+  [modal]="true"
+  [style]="{ width: '36rem' }"
+>
+  <textarea pTextarea name="cevap" rows="6" [(ngModel)]="cevap" [fluid]="true"></textarea>
+  <p-button label="Gönder ve kapat" icon="pi pi-send" severity="success" (onClick)="kapat()" />
+</p-dialog>

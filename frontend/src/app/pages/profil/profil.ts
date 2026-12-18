@@ -8,15 +8,36 @@ import { Button } from 'primeng/button';
 import { Card } from 'primeng/card';
 import { Dialog } from 'primeng/dialog';
 import { Divider } from 'primeng/divider';
+import { InputText } from 'primeng/inputtext';
+import { Password } from 'primeng/password';
 import { ProgressBar } from 'primeng/progressbar';
+import { Tab, TabList, Tabs } from 'primeng/tabs';
 import { Tag } from 'primeng/tag';
 import { Textarea } from 'primeng/textarea';
 import { AVATARLAR, Degerlendirme, Kullanici, RANKLAR, Yorum, avatarAdresi } from '../../models/modeller';
 import { Forum } from '../../services/forum';
 import { Kimlik } from '../../services/kimlik';
+import { switchMap } from 'rxjs';
 
 @Component({
-  imports: [DatePipe, FormsModule, RouterLink, Avatar, Button, Card, Dialog, Divider, ProgressBar, Tag, Textarea],
+  imports: [
+    DatePipe,
+    FormsModule,
+    RouterLink,
+    Avatar,
+    Button,
+    Card,
+    Dialog,
+    Divider,
+    InputText,
+    Password,
+    ProgressBar,
+    Tab,
+    TabList,
+    Tabs,
+    Tag,
+    Textarea,
+  ],
   selector: 'app-profil',
   templateUrl: './profil.html',
 })
@@ -37,6 +58,10 @@ export class Profil {
   protected readonly avatarlar = AVATARLAR;
   protected readonly avatarAdresi = avatarAdresi;
   protected readonly avatarPenceresiAcik = signal(false);
+
+  protected readonly bilgiPenceresiAcik = signal(false);
+  protected bilgi = { kullaniciAdi: '', eposta: '', yeniSifre: '', yeniSifreTekrar: '', mevcutSifre: '' };
+  protected sekme: string | number | undefined = 'ad';
 
   protected readonly benimProfilim = computed(() => this.kimlik.kullanici()?.id === Number(this.id()));
 
@@ -87,6 +112,41 @@ export class Profil {
       this.kullanici.set(k);
       this.bildirim.add({ severity: 'success', summary: 'Biyografi kaydedildi.' });
     });
+  }
+
+  protected bilgiPenceresiniAc(): void {
+    this.bilgi = {
+      kullaniciAdi: this.kullanici()!.kullaniciAdi,
+      eposta: '',
+      yeniSifre: '',
+      yeniSifreTekrar: '',
+      mevcutSifre: '',
+    };
+    this.bilgiPenceresiAcik.set(true);
+  }
+
+  protected bilgileriKaydet(): void {
+    if (this.bilgi.yeniSifre !== this.bilgi.yeniSifreTekrar) {
+      this.bildirim.add({ severity: 'warn', summary: 'Yeni şifreler aynı değil.' });
+      return;
+    }
+    // Sadece açık sekmedeki bilgi gönderilir, diğerleri boş gider ve değişmez
+    this.forum
+      .bilgileriGuncelle({
+        kullaniciAdi: this.sekme === 'ad' ? this.bilgi.kullaniciAdi : '',
+        eposta: this.sekme === 'eposta' ? this.bilgi.eposta : '',
+        yeniSifre: this.sekme === 'sifre' ? this.bilgi.yeniSifre : '',
+        mevcutSifre: this.bilgi.mevcutSifre,
+      })
+      .pipe(switchMap(({ token }) => this.kimlik.tokenYenile(token)))
+      .subscribe({
+        next: (k) => {
+          this.kullanici.set(k);
+          this.bilgiPenceresiAcik.set(false);
+          this.bildirim.add({ severity: 'success', summary: 'Bilgilerin güncellendi.' });
+        },
+        error: () => this.bildirim.add({ severity: 'error', summary: 'Bilgiler kaydedilemedi, şifreni ve bilgileri kontrol et.' }),
+      });
   }
 
   // Seçilen avatarı kaydeder; üst bardaki küçük avatar da hemen değişsin diye kimlik de güncellenir

@@ -1,6 +1,6 @@
 @for (ek of ekler() ?? []; track $index) {
   <div>
-    @switch (onizleme(ek)) {
+    @switch (ekTuru(ek)) {
       @case ('resim') {
         <p-image [src]="ek" width="320" [preview]="true" />
       }

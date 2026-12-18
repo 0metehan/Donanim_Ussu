@@ -8,7 +8,6 @@
 
     <p-table
       [value]="konular()"
-      [loading]="yukleniyor()"
       [paginator]="true"
       [rows]="15"
       [rowHover]="true"
@@ -50,7 +49,6 @@
       <ng-template #title><i class="pi pi-file"></i> En Son İçerikler</ng-template>
 
       <ng-template #subtitle>
-        <p-button label="Yeni mesajlar" severity="secondary" size="small" />
         <p-button
           label="Yeni Konu Aç"
           icon="pi pi-plus"

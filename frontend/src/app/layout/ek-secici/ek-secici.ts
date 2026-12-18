@@ -24,17 +24,12 @@ export class EkSecici {
 
   protected readonly yukleniyor = signal(false);
 
-  protected readonly ikonlar = { resim: 'pi pi-image', video: 'pi pi-video', link: 'pi pi-link' };
   protected readonly ekTuru = ekTuru;
 
   protected dosyaYukle(secici: HTMLInputElement): void {
     const dosya = secici.files?.[0];
     secici.value = '';
     if (!dosya) return;
-    if (dosya.size > 50_000_000) {
-      this.bildirim.add({ severity: 'warn', summary: 'Dosya en fazla 50 MB olabilir.' });
-      return;
-    }
     this.yukleniyor.set(true);
     this.forum.dosyaYukle(dosya).subscribe({
       next: (sonuc) => {
@@ -50,9 +45,5 @@ export class EkSecici {
 
   protected kaldir(i: number): void {
     this.ekler.update((l) => l.filter((_, j) => j !== i));
-  }
-
-  protected kisaAd(adres: string): string {
-    return adres.startsWith('/api/Dosya/') ? 'Yüklenen ' + ekTuru(adres) : adres;
   }
 }

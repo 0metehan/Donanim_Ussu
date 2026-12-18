@@ -75,6 +75,25 @@ export function ekTuru(adres: string): 'resim' | 'video' | 'link' {
   return 'link';
 }
 
+export type DestekDurumu = 'ACIK' | 'ILGILENILIYOR' | 'KAPALI';
+
+export interface DestekTalebi {
+  id: number;
+  baslik: string;
+  mesaj: string;
+  kullanici: Kullanici;
+  ilgilenen: Kullanici | null;
+  durum: DestekDurumu;
+  cevap: string | null;
+  olusturmaTarihi: string;
+}
+
+export const DESTEK_DURUMLARI: Record<string, string> = {
+  ACIK: 'Açık',
+  ILGILENILIYOR: 'İlgileniliyor',
+  KAPALI: 'Kapandı',
+};
+
 export const RANKLAR = [
   { ad: 'Çaylak', min: 0 },
   { ad: 'Üye', min: 10 },
