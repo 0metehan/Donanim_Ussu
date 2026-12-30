@@ -61,7 +61,10 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "proxyConfig": "proxy.conf.json"
+            "proxyConfig": "proxy.conf.json",
+            "host": "127.0.0.1",
+            "port": 80,
+            "allowedHosts": ["donanimussu.test"]
           },
           "configurations": {
             "production": {

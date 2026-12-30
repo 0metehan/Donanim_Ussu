@@ -43,7 +43,7 @@
       </ng-template>
 
       <h3>Rank</h3>
-      <p-tag [value]="rank().ad" severity="success" />
+      <app-rank-etiketi [ad]="rank().ad" />
       <p>
         <small>{{ toplamPuan() }} puan · {{ yorumlar().length }} yorum · {{ yildiz() }} yıldız</small>
       </p>

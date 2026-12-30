@@ -4,14 +4,14 @@ import { forkJoin } from 'rxjs';
 import { Avatar } from 'primeng/avatar';
 import { Card } from 'primeng/card';
 import { TableModule } from 'primeng/table';
-import { Tag } from 'primeng/tag';
+import { RankEtiketi } from '../../layout/rank-etiketi/rank-etiketi';
 import { Kullanici, avatarAdresi, rankAdi } from '../../models/modeller';
 import { Forum } from '../../services/forum';
 
 type Uye = { kullanici: Kullanici; yorum: number; yildiz: number; puan: number; rank: string };
 
 @Component({
-  imports: [RouterLink, Avatar, Card, TableModule, Tag],
+  imports: [RouterLink, Avatar, Card, TableModule, RankEtiketi],
   selector: 'app-uyeler',
   templateUrl: './uyeler.html',
 })

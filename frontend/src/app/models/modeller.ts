@@ -109,11 +109,11 @@ export const DESTEK_DURUMLARI: Record<string, string> = {
 };
 
 export const RANKLAR = [
-  { ad: 'Çaylak', min: 0 },
-  { ad: 'Üye', min: 10 },
-  { ad: 'Deneyimli', min: 30 },
-  { ad: 'Uzman', min: 60 },
-  { ad: 'Usta', min: 100 },
+  { ad: 'Çaylak', simge: 'pi-user', min: 0 },
+  { ad: 'Üye', simge: 'pi-check-circle', min: 10 },
+  { ad: 'Deneyimli', simge: 'pi-star-fill', min: 30 },
+  { ad: 'Uzman', simge: 'pi-bolt', min: 60 },
+  { ad: 'Usta', simge: 'pi-crown', min: 100 },
 ];
 
 export function rankAdi(puan: number): string {

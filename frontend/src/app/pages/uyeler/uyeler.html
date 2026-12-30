@@ -25,7 +25,7 @@
               {{ u.kullanici.kullaniciAdi }}
             </a>
           </td>
-          <td><p-tag [value]="u.rank" severity="success" /></td>
+          <td><app-rank-etiketi [ad]="u.rank" /></td>
           <td>{{ u.yorum }}</td>
           <td>{{ u.yildiz }}</td>
           <td><strong>{{ u.puan }}</strong></td>

@@ -12,8 +12,8 @@ import { InputText } from 'primeng/inputtext';
 import { Password } from 'primeng/password';
 import { ProgressBar } from 'primeng/progressbar';
 import { Tab, TabList, Tabs } from 'primeng/tabs';
-import { Tag } from 'primeng/tag';
 import { Textarea } from 'primeng/textarea';
+import { RankEtiketi } from '../../layout/rank-etiketi/rank-etiketi';
 import { AVATARLAR, Degerlendirme, Kullanici, RANKLAR, Yorum, avatarAdresi } from '../../models/modeller';
 import { Forum } from '../../services/forum';
 import { Kimlik } from '../../services/kimlik';
@@ -35,7 +35,7 @@ import { switchMap } from 'rxjs';
     Tab,
     TabList,
     Tabs,
-    Tag,
+    RankEtiketi,
     Textarea,
   ],
   selector: 'app-profil',

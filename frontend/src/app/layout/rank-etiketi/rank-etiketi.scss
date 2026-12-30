@@ -1,0 +1,40 @@
+.rank {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.8rem 0.3rem 0.65rem;
+  border-radius: 99px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+
+  i {
+    font-size: 0.8rem;
+  }
+}
+
+.seviye-1 {
+  background: light-dark(#eef0f3, #2b2e34);
+  color: light-dark(#5b6675, #aab2bf);
+}
+
+.seviye-2 {
+  background: light-dark(#e6f3eb, #21352a);
+  color: light-dark(#357050, #97cbb0);
+}
+
+.seviye-3 {
+  background: light-dark(#e5eef9, #212f44);
+  color: light-dark(#3f679f, #9dbde8);
+}
+
+.seviye-4 {
+  background: light-dark(#efe9f9, #312748);
+  color: light-dark(#6a4fa3, #c3aeec);
+}
+
+.seviye-5 {
+  background: light-dark(#fbf0d5, #40331a);
+  color: light-dark(#8a6110, #e8c573);
+  box-shadow: inset 0 0 0 1px #d9ad4b;
+}
