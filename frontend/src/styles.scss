@@ -3,7 +3,7 @@
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
-  background: var(--p-surface-100);
+  background: #f4f6f9;
   // Boşluksuz çok uzun kelimeler (örn. "aaaa...") satıra sığmazsa bölünsün, sayfayı taşırmasın
   overflow-wrap: break-word;
 }
@@ -25,7 +25,7 @@ body {
 }
 
 .karanlik body {
-  background: var(--p-surface-950);
+  background: #101216;
 }
 
 a {
@@ -46,7 +46,48 @@ app-ust-bar {
 // Üst barın sağ tarafındaki her şey (arama, avatar, butonlar) dikeyde aynı hizada dursun
 app-ust-bar .p-menubar-end {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+}
+
+// Üst bar sayfanın tepesine boydan boya yaslansın
+app-ust-bar .p-menubar {
+  border-width: 0 0 1px;
+  border-radius: 0;
+  padding-inline: 1.25rem;
+  // Dar ekranda sağ taraf alt satıra insin, sayfayı taşırmasın
+  flex-wrap: wrap;
+}
+
+// Site adı ana renkte ve kalın yazılsın
+app-ust-bar .p-menubar-start .p-button-label {
+  color: var(--p-primary-color);
+  font-weight: 800;
+}
+
+app-ust-bar .p-menubar-item-content {
+  border-radius: 99px;
+}
+
+// Yuvarlak arama kutusu; butonu kutunun içinde
+app-ust-bar .arama {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 0.5rem;
+  border-radius: 99px;
+  background: light-dark(#f4f6f9, #232427);
+
+  input {
+    width: 11rem;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    padding-left: 1rem;
+  }
+
+  &:focus-within {
+    outline: 2px solid var(--p-primary-color);
+  }
 }
 
 .form-izgara {

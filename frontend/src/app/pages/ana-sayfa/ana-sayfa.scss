@@ -1,12 +1,291 @@
 .duzen {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 1rem;
-  padding: 1rem;
+  grid-template-columns: 230px minmax(0, 1fr) 270px;
+  gap: 1.25rem;
+  align-items: start;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.25rem;
 }
 
-@media (max-width: 900px) {
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.kutu {
+  background: var(--p-content-background);
+  color: var(--p-text-color);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgb(30 41 59 / 6%);
+}
+
+.avatar {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+}
+
+.yildiz {
+  color: #cf9d45;
+}
+
+// Sol: kategoriler
+.kategoriler {
+  padding: 0.75rem 0.6rem;
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+
+  i {
+    color: var(--p-text-muted-color);
+  }
+
+  .secili {
+    background: color-mix(in srgb, var(--p-primary-color) 12%, transparent);
+  }
+
+  .secili,
+  .secili i {
+    color: var(--p-primary-color);
+  }
+}
+
+// Orta: sekmeler ve konu kartları
+.arama-basligi {
+  margin-bottom: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.sekmeler {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+
+  button {
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: 99px;
+    background: light-dark(rgb(255 255 255 / 70%), rgb(255 255 255 / 9%));
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button.secili {
+    background: light-dark(#475569, #d3d6db);
+    color: light-dark(#fff, #101216);
+  }
+
+  .yeni-konu {
+    margin-left: auto;
+  }
+}
+
+.konu {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 0.85rem;
+  transition: box-shadow 0.2s;
+
+  &:hover {
+    box-shadow: 0 6px 24px rgb(30 41 59 / 14%);
+  }
+
+  .govde {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ust {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.6rem;
+  }
+
+  small,
+  .alt {
+    color: var(--p-text-muted-color);
+  }
+
+  h3 {
+    margin-top: 0.35rem;
+    font-size: 1.1rem;
+    overflow-wrap: anywhere;
+  }
+
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+  }
+
+  p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    margin: 0.35rem 0 0.6rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .alt {
+    display: flex;
+    gap: 1.1rem;
+    font-size: 0.9rem;
+  }
+}
+
+.etiket {
+  margin-left: auto;
+  padding: 0.25rem 0.7rem;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 600;
+
+  i {
+    font-size: 0.75rem;
+  }
+
+  &.pembe {
+    background: light-dark(#f6ecf0, #35272d);
+    color: light-dark(#94506c, #d3a9ba);
+  }
+
+  &.turuncu {
+    background: light-dark(#f7eee6, #372b23);
+    color: light-dark(#94573a, #d8b394);
+  }
+
+  &.mor {
+    background: light-dark(#efedf6, #2d2938);
+    color: light-dark(#695a96, #b9aed6);
+  }
+
+  &.mavi {
+    background: light-dark(#e9f0f5, #232f37);
+    color: light-dark(#3f6b86, #9dbfd3);
+  }
+
+  &.yesil {
+    background: light-dark(#e9f2ec, #24322a);
+    color: light-dark(#42725a, #a0c7b0);
+  }
+}
+
+.bos {
+  padding: 1.5rem;
+  text-align: center;
+}
+
+// Sağ: en iyi üyeler ve soru kutusu
+.en-iyiler {
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1rem;
+
+  h3 {
+    margin-bottom: 0.6rem;
+    font-size: 1.05rem;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.4rem 0;
+  }
+
+  .avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 0.9rem;
+  }
+
+  .ad {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  strong {
+    color: var(--p-primary-color);
+    white-space: nowrap;
+  }
+}
+
+.soru {
+  padding: 1.25rem;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--p-primary-color) 10%, var(--p-content-background));
+  color: var(--p-text-color);
+  text-align: center;
+
+  p {
+    margin: 0.3rem 0 0.9rem;
+  }
+
+  button {
+    padding: 0.6rem 1.25rem;
+    border: 0;
+    border-radius: 99px;
+    background: var(--p-button-primary-background);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+}
+
+// Dar ekran: önce sağ sütun alta iner, sonra kategoriler yana kayan şerit olur
+@media (max-width: 1100px) {
+  .duzen {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+
+  aside {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 760px) {
   .duzen {
     grid-template-columns: minmax(0, 1fr);
+    padding: 0.75rem;
+  }
+
+  aside {
+    grid-column: 1;
+  }
+
+  .kategoriler {
+    display: flex;
+    overflow-x: auto;
+    padding: 0.5rem;
+
+    a {
+      white-space: nowrap;
+    }
   }
 }

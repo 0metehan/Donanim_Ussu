@@ -185,7 +185,7 @@
             [fluid]="true"
           ></textarea>
           <app-ek-secici [(ekler)]="yeniYorumEkleri" />
-          <p-button label="Gönder" icon="pi pi-send" severity="success" (onClick)="yorumEkle(k)" />
+          <p-button label="Gönder" icon="pi pi-send" (onClick)="yorumEkle(k)" />
         } @else {
           <p-button
             label="Yorum yazmak için giriş yap"

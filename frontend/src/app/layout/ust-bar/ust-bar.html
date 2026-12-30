@@ -1,31 +1,32 @@
 <p-menubar [model]="menu()">
   <ng-template #start>
-    <p-button
-      label="DONANIM ÜSSÜ"
-      icon="pi pi-microchip"
-      [text]="true"
-      size="large"
-      routerLink="/"
-    />
+    <p-button label="DONANIM ÜSSÜ" [text]="true" size="large" routerLink="/">
+      <ng-template #icon>
+        <img src="logo.png?v=2" alt="" width="40" height="40" />
+      </ng-template>
+    </p-button>
   </ng-template>
 
   <ng-template #end>
-    <input
-      #aramaKutusu
-      pInputText
-      type="text"
-      placeholder="Ara..."
-      aria-label="Ara"
-      pSize="small"
-      (keydown.enter)="ara(aramaKutusu.value)"
-    />
-    <p-button
-      icon="pi pi-search"
-      [text]="true"
-      severity="secondary"
-      ariaLabel="Ara"
-      (onClick)="ara(aramaKutusu.value)"
-    />
+    <span class="arama">
+      <input
+        #aramaKutusu
+        pInputText
+        type="text"
+        placeholder="Ara..."
+        aria-label="Ara"
+        pSize="small"
+        (keydown.enter)="ara(aramaKutusu.value)"
+      />
+      <p-button
+        icon="pi pi-search"
+        [rounded]="true"
+        [text]="true"
+        severity="secondary"
+        ariaLabel="Ara"
+        (onClick)="ara(aramaKutusu.value)"
+      />
+    </span>
     @if (kimlik.kullanici(); as kullanici) {
       @if (kullanici.rol === 'MODERATOR' || kullanici.rol === 'ADMIN') {
         <p-button
@@ -87,7 +88,7 @@
       <p-button
         label="Kayıt ol"
         icon="pi pi-user-plus"
-        severity="success"
+        [rounded]="true"
         (onClick)="kimlik.kayitPenceresiniAc()"
       />
     }

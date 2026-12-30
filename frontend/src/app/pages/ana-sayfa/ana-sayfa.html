@@ -1,74 +1,98 @@
+<!-- Profil resmi; resim yoksa adın baş harfi -->
+<ng-template #avatar let-k>
+  @if (avatarAdresi(k?.avatar); as adres) {
+    <img class="avatar" [src]="adres" alt="" />
+  } @else if (k) {
+    <span class="avatar" [style.background]="harfRengi(k)">{{ k.kullaniciAdi.charAt(0).toLocaleUpperCase('tr-TR') }}</span>
+  }
+</ng-template>
+
 <main class="duzen">
+  <nav class="kutu kategoriler" aria-label="Kategoriler">
+    <a routerLink="/" routerLinkActive="secili" [routerLinkActiveOptions]="{ exact: true }">
+      <i class="pi pi-home"></i> Tüm konular
+    </a>
+    @for (k of kategoriler(); track k.id) {
+      <a [routerLink]="['/kategori', k.id]" routerLinkActive="secili">
+        <i class="pi {{ gorunum(k.ad).simge }}"></i> {{ k.ad }}
+      </a>
+    }
+  </nav>
+
   <section>
-    <p-tabs [value]="0">
-      <p-tablist>
-        <p-tab [value]="0"><i class="pi pi-comments"></i> {{ sekmeBasligi() }}</p-tab>
-        <!-- Sekme başlığının hemen yanında Yeni Konu Aç butonu -->
-        <span style="align-self: center; margin-left: 0.5rem">
-          <p-button
-            label="Yeni Konu Aç"
-            icon="pi pi-plus"
-            severity="success"
-            size="small"
-            (onClick)="yeniKonuAc()"
-          />
-        </span>
-      </p-tablist>
-    </p-tabs>
+    @if (ara()) {
+      <h2 class="arama-basligi">Arama: {{ ara() }}</h2>
+    }
 
-    <p-table
-      [value]="konular()"
-      [paginator]="true"
-      [rows]="15"
-      [rowHover]="true"
-      [scrollable]="true"
-      stripedRows
-      size="small"
-      dataKey="id"
-    >
-      <ng-template #header>
-        <tr>
-          <th>#</th>
-          <th><i class="pi pi-comment"></i> Konu</th>
-          <th><i class="pi pi-list"></i> Forumu</th>
-          <th><i class="pi pi-clock"></i> Gönderim</th>
-          <th><i class="pi pi-user"></i> Yazan</th>
-        </tr>
-      </ng-template>
+    <div class="sekmeler">
+      @for (s of sekmeler; track s) {
+        <button type="button" [class.secili]="sekme() === s" [attr.aria-pressed]="sekme() === s" (click)="sekme.set(s)">
+          {{ s }}
+        </button>
+      }
+      <p-button class="yeni-konu" label="Yeni Konu Aç" icon="pi pi-plus" [rounded]="true" (onClick)="yeniKonuAc()" />
+    </div>
 
-      <ng-template #body let-konu let-i="rowIndex">
-        <tr>
-          <td>{{ i + 1 }}</td>
-          <td class="uzun-metin"><a [routerLink]="['/konu', konu.id]">{{ konu.baslik }}</a></td>
-          <td><i class="pi pi-comments"></i> {{ konu.kategori?.ad }}</td>
-          <td>{{ konu.olusturmaTarihi | date: 'dd.MM.yyyy HH:mm' }}</td>
-          <td>{{ konu.kullanici?.kullaniciAdi }}</td>
-        </tr>
-      </ng-template>
+    @for (k of sayfa(); track k.konu.id) {
+      <article class="kutu konu">
+        <ng-container [ngTemplateOutlet]="avatar" [ngTemplateOutletContext]="{ $implicit: k.konu.kullanici }" />
+        <div class="govde">
+          <div class="ust">
+            <strong>{{ k.konu.kullanici?.kullaniciAdi }}</strong>
+            <small>{{ k.konu.olusturmaTarihi | date: 'dd.MM.yyyy HH:mm' }}</small>
+            <span class="etiket {{ gorunum(k.konu.kategori?.ad).renk }}">
+              <i class="pi {{ gorunum(k.konu.kategori?.ad).simge }}"></i> {{ k.konu.kategori?.ad }}
+            </span>
+          </div>
+          <!-- Bağlantı bütün kartı kaplar, kartın her yerine tıklanabilir -->
+          <h3><a [routerLink]="['/konu', k.konu.id]">{{ k.konu.baslik }}</a></h3>
+          <p>{{ k.konu.icerik }}</p>
+          <div class="alt">
+            <span><i class="pi pi-comment"></i> {{ k.yorum }} yorum</span>
+            @if (k.ortalama) {
+              <span><i class="pi pi-star-fill yildiz"></i> {{ k.ortalama }}</span>
+            }
+          </div>
+        </div>
+      </article>
+    } @empty {
+      <div class="kutu bos">{{ sekme() === 'Cevapsız' ? 'Cevapsız konu yok.' : 'Henüz konu yok.' }}</div>
+    }
 
-      <ng-template #emptymessage>
-        <tr>
-          <td colspan="5">Henüz konu yok.</td>
-        </tr>
-      </ng-template>
-    </p-table>
+    @if (liste().length > sayfaBoyu) {
+      <p-paginator
+        [first]="ilk()"
+        [rows]="sayfaBoyu"
+        [totalRecords]="liste().length"
+        (onPageChange)="ilk.set($event.first ?? 0)"
+      />
+    }
   </section>
 
   <aside>
-    <p-card>
-      <ng-template #title>En Son İçerikler</ng-template>
-
-      @for (konu of sonKonular(); track konu.id; let ilk = $first) {
-        @if (!ilk) {
-          <p-divider />
-        }
-        <div><a [routerLink]="['/konu', konu.id]">{{ konu.baslik }}</a></div>
-        <small>{{ konu.olusturmaTarihi | date: 'yyyy-MM-dd HH:mm' }}</small>
-      } @empty {
-        <small>İçerik yok.</small>
+    <div class="kutu en-iyiler">
+      <h3>
+        <a routerLink="/uyeler">
+          <i class="pi pi-trophy yildiz"></i>
+          <span class="ad">En iyi üyeler</span>
+        </a>
+      </h3>
+      @for (u of enIyiler(); track u.kullanici.id) {
+        <a [routerLink]="['/profil', u.kullanici.id]">
+          <ng-container [ngTemplateOutlet]="avatar" [ngTemplateOutletContext]="{ $implicit: u.kullanici }" />
+          <span class="ad">{{ u.kullanici.kullaniciAdi }}</span>
+          <strong>{{ u.puan }} puan</strong>
+        </a>
       }
-    </p-card>
+    </div>
+
+    <div class="soru">
+      <img src="logo.png?v=2" alt="" width="72" height="72" />
+      <h3>Bir sorun mu var?</h3>
+      <p>Sor, topluluk cevaplasın.</p>
+      <button type="button" (click)="yeniKonuAc()">Soru sor</button>
+    </div>
   </aside>
 </main>
 
-<app-konu-penceresi [(acik)]="konuPenceresiAcik" (eklendi)="konulariGetir(); sonKonulariGetir()" />
+<app-konu-penceresi [(acik)]="konuPenceresiAcik" (eklendi)="konulariGetir()" />
